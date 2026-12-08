@@ -120,7 +120,7 @@ jobs:
       go_affected: ${{ steps.setup.outputs.go_affected }}
   core:
     name: Test core
-    if: ${{ needs.setup.outputs.core_affected == 'true' }}
+    if: needs.setup.outputs.core_affected == 'true'
     needs:
       - setup
     runs-on: ubuntu-latest
@@ -144,7 +144,7 @@ jobs:
         run: cargo-tarpaulin --engine llvm --doc --benches --all-features --out Lcov
         working-directory: core
       - name: Upload coverage artifact
-        if: ${{ github.event_name != 'pull_request' }}
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
           name: coverage
@@ -152,7 +152,7 @@ jobs:
           if-no-files-found: error
   java:
     name: Build native Java bindings on ${{ matrix.settings.target }}
-    if: ${{ always() && needs.setup.outputs.java_affected == 'true' }}
+    if: always() && needs.setup.outputs.java_affected == 'true'
     needs:
       - setup
       - core
@@ -214,13 +214,13 @@ jobs:
         with:
           fetch-depth: 1
       - name: Setup Java
-        if: ${{ matrix.settings.target == 'x86_64-unknown-linux-gnu' }}
-        uses: actions/setup-java@v6.3.0
+        if: matrix.settings.target == 'x86_64-unknown-linux-gnu'
+        uses: actions/setup-java@v6.0.1
         with:
           distribution: oracle
           java-version: 25
       - name: Setup Gradle
-        if: ${{ matrix.settings.target == 'x86_64-unknown-linux-gnu' }}
+        if: matrix.settings.target == 'x86_64-unknown-linux-gnu'
         uses: gradle/actions/setup-gradle@v6
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -232,7 +232,7 @@ jobs:
         run: mkdir artifacts
         shell: bash
       - name: Build with cross
-        if: ${{ !matrix.settings.build }}
+        if: !matrix.settings.build
         uses: houseabsolute/actions-rust-cross@v1
         with:
           args: '--release --target-dir=.'
@@ -240,30 +240,30 @@ jobs:
           working-directory: bindings/java
           target: ${{ matrix.settings.target }}
       - name: Build in docker
-        if: ${{ matrix.settings.docker && matrix.settings.build }}
+        if: matrix.settings.docker && matrix.settings.build
         uses: addnab/docker-run-action@v3
         with:
           image: ${{ matrix.settings.docker }}
           options: '--user 0:0 -v ${{ github.workspace }}/bindings/java/.cargo/registry/cache:/root/.cargo/registry/cache -v ${{ github.workspace }}/bindings/java/.cargo/registry/index:/root/.cargo/registry/index -v ${{ github.workspace }}:${{ github.workspace }} -w ${{ github.workspace}}/bindings/java'
           run: ${{ matrix.settings.build }}
       - name: Build
-        if: ${{ !matrix.settings.docker && matrix.settings.build }}
+        if: !matrix.settings.docker && matrix.settings.build
         run: ${{ matrix.settings.build }}
         shell: bash
         working-directory: bindings/java
       - name: Move and rename binaries
-        if: ${{ !matrix.settings.build }}
+        if: !matrix.settings.build
         run: node scripts/ci_native_artifacts.mjs ${{ matrix.settings.target }} --java
         shell: bash
       - name: Upload artifact
-        if: ${{ github.event_name != 'pull_request' }}
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
           name: java-${{ matrix.settings.target }}
           path: ./artifacts/**
           if-no-files-found: error
       - name: Test
-        if: ${{ matrix.settings.target == 'x86_64-unknown-linux-gnu' }}
+        if: matrix.settings.target == 'x86_64-unknown-linux-gnu'
         run: |
           cp ./artifacts/** ./bindings/java/bin
           cd ./bindings/java
@@ -271,7 +271,7 @@ jobs:
           ./gradlew test javadoc -DDECANCER_TESTING=1
   native:
     name: Build native binding on ${{ matrix.settings.target }}
-    if: ${{ always() && needs.setup.outputs.native_affected == 'true' }}
+    if: always() && needs.setup.outputs.native_affected == 'true'
     needs:
       - setup
       - core
@@ -379,11 +379,11 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
       - name: Make artifacts directory
-        if: ${{ !matrix.settings.build || needs.setup.outputs.create_release == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu' }}
+        if: !matrix.settings.build || needs.setup.outputs.create_release == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu'
         run: mkdir artifacts
         shell: bash
       - name: Build with cross
-        if: ${{ !matrix.settings.build }}
+        if: !matrix.settings.build
         uses: houseabsolute/actions-rust-cross@v1
         with:
           working-directory: bindings/native
@@ -391,23 +391,23 @@ jobs:
           command: build
           target: ${{ matrix.settings.target }}
       - name: Build in docker
-        if: ${{ matrix.settings.docker && matrix.settings.build }}
+        if: matrix.settings.docker && matrix.settings.build
         uses: addnab/docker-run-action@v3
         with:
           image: ${{ matrix.settings.docker }}
           options: '--user 0:0 -v ${{ github.workspace }}/bindings/native/.cargo/registry/cache:/root/.cargo/registry/cache -v ${{ github.workspace }}/bindings/native/.cargo/registry/index:/root/.cargo/registry/index -v ${{ github.workspace }}:${{ github.workspace }} -w ${{ github.workspace}}/bindings/native'
           run: ${{ matrix.settings.build }}
       - name: Build
-        if: ${{ !matrix.settings.docker && matrix.settings.build }}
+        if: !matrix.settings.docker && matrix.settings.build
         run: ${{ matrix.settings.build }}
         shell: bash
         working-directory: bindings/native
       - name: Move binaries
-        if: ${{ !matrix.settings.build }}
+        if: !matrix.settings.build
         run: node scripts/ci_native_artifacts.mjs ${{ matrix.settings.target }}
         shell: bash
       - name: Upload artifact
-        if: ${{ needs.setup.outputs.create_release == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu' }}
+        if: needs.setup.outputs.create_release == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu'
         uses: actions/upload-artifact@v7
         with:
           name: native-${{ matrix.settings.target }}
@@ -415,7 +415,7 @@ jobs:
           if-no-files-found: error
   native-test:
     name: Test native binding
-    if: ${{ always() && needs.setup.outputs.native_affected == 'true' }}
+    if: always() && needs.setup.outputs.native_affected == 'true'
     needs:
       - setup
       - native
@@ -439,7 +439,7 @@ jobs:
         working-directory: bindings/native/tests
   go-test:
     name: Test Go binding
-    if: ${{ always() && needs.setup.outputs.go_affected == 'true' }}
+    if: always() && needs.setup.outputs.go_affected == 'true'
     needs:
       - setup
       - core
@@ -462,7 +462,7 @@ jobs:
         working-directory: bindings/go
   node:
     name: Build Node.js binding on ${{ matrix.settings.target }}
-    if: ${{ always() && needs.setup.outputs.node_affected == 'true' }}
+    if: always() && needs.setup.outputs.node_affected == 'true'
     needs:
       - setup
       - core
@@ -515,50 +515,50 @@ jobs:
         with:
           fetch-depth: 1
       - name: Setup Node.js
-        if: ${{ matrix.settings.target != 'freebsd-x64' }}
+        if: matrix.settings.target != 'freebsd-x64'
         uses: actions/setup-node@v7
         with:
           node-version: 22.x
       - name: Setup Rust
-        if: ${{ matrix.settings.target != 'freebsd-x64' }}
+        if: matrix.settings.target != 'freebsd-x64'
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.settings.target }}
       - name: Setup Zig
-        if: ${{ contains(matrix.settings.target, 'musl') }}
+        if: contains(matrix.settings.target, 'musl')
         uses: mlugg/setup-zig@v2
         with:
           version: 0.14.1
       - name: Setup cargo-zigbuild
-        uses: taiki-e/install-action@v2.90.12
-        if: ${{ contains(matrix.settings.target, 'musl') }}
+        uses: taiki-e/install-action@v2.87.26
+        if: contains(matrix.settings.target, 'musl')
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
           tool: cargo-zigbuild
       - name: Configure Node.js (windows x86)
-        if: ${{ matrix.settings.target == 'i686-pc-windows-msvc' }}
+        if: matrix.settings.target == 'i686-pc-windows-msvc'
         run: npm config set cpu "ia32"
         shell: bash
       - name: Setup Node.js (windows x86)
-        if: ${{ matrix.settings.target == 'i686-pc-windows-msvc' }}
+        if: matrix.settings.target == 'i686-pc-windows-msvc'
         uses: actions/setup-node@v7
         with:
           node-version: 22.x
           architecture: x86
       - name: Install dependencies
-        if: ${{ matrix.settings.target != 'freebsd-x64' }}
+        if: matrix.settings.target != 'freebsd-x64'
         run: npm i
         working-directory: bindings/node
       - name: Build
-        if: ${{ matrix.settings.target != 'freebsd-x64' }}
+        if: matrix.settings.target != 'freebsd-x64'
         run: ${{ matrix.settings.build }}
         shell: bash
         working-directory: bindings/node
       - name: Build for FreeBSD
         id: build
-        if: ${{ matrix.settings.target == 'freebsd-x64' }}
-        uses: cross-platform-actions/action@v1.8.0
+        if: matrix.settings.target == 'freebsd-x64'
+        uses: cross-platform-actions/action@v1.6.0
         with:
           operating_system: freebsd
           version: '13.3'
@@ -581,11 +581,11 @@ jobs:
           RUSTUP_IO_THREADS: 1
         timeout-minutes: 30
       - name: Move artifact
-        if: ${{ needs.setup.outputs.publish_node == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu' }}
+        if: needs.setup.outputs.publish_node == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu'
         run: mv ./bindings/node/decancer.*.node .
         shell: bash
       - name: Upload artifact
-        if: ${{ needs.setup.outputs.publish_node == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu' }}
+        if: needs.setup.outputs.publish_node == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu'
         uses: actions/upload-artifact@v7
         with:
           name: node-${{ matrix.settings.target }}
@@ -593,7 +593,7 @@ jobs:
           if-no-files-found: error
   node-test:
     name: Test Node.js binding
-    if: ${{ always() && needs.setup.outputs.node_affected == 'true' }}
+    if: always() && needs.setup.outputs.node_affected == 'true'
     needs:
       - setup
       - node
@@ -620,7 +620,7 @@ jobs:
         working-directory: bindings/node
   wasm:
     name: Build and test WASM binding
-    if: ${{ always() && needs.setup.outputs.wasm_affected == 'true' }}
+    if: always() && needs.setup.outputs.wasm_affected == 'true'
     needs:
       - setup
       - core
@@ -649,7 +649,7 @@ jobs:
         run: timeout 180 npm test
         working-directory: bindings/wasm
       - name: Upload artifact
-        if: ${{ github.event_name != 'pull_request' }}
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
           name: wasm
@@ -657,7 +657,7 @@ jobs:
           if-no-files-found: error
   commit:
     name: Commit changes
-    if: ${{ always() && github.event_name != 'pull_request' && needs.setup.outputs.release_version == 'null' }}
+    if: always() && github.event_name != 'pull_request' && needs.setup.outputs.release_version == 'null'
     needs:
       - setup
       - java
@@ -677,33 +677,33 @@ jobs:
         with:
           node-version: 22.x
       - name: Setup Clang
-        if: ${{ needs.setup.outputs.native_affected == 'true' }}
+        if: needs.setup.outputs.native_affected == 'true'
         run: |
           wget https://apt.llvm.org/llvm.sh
           chmod u+x llvm.sh
           sudo ./llvm.sh 18 all
       - name: Setup Java
-        if: ${{ needs.setup.outputs.java_affected == 'true' }}
-        uses: actions/setup-java@v6.3.0
+        if: needs.setup.outputs.java_affected == 'true'
+        uses: actions/setup-java@v6.0.1
         with:
           distribution: oracle
           java-version: 25
       - name: Setup Gradle
-        if: ${{ needs.setup.outputs.java_affected == 'true' }}
+        if: needs.setup.outputs.java_affected == 'true'
         uses: gradle/actions/setup-gradle@v6
       - name: Setup Go
-        if: ${{ needs.setup.outputs.go_affected == 'true' }}
+        if: needs.setup.outputs.go_affected == 'true'
         uses: actions/setup-go@v7
         with:
           go-version: '>=1.22.0'
       - name: Run go vet and go mod tidy
-        if: ${{ needs.setup.outputs.go_affected == 'true' }}
+        if: needs.setup.outputs.go_affected == 'true'
         run: |
           go vet
           go mod tidy
         working-directory: bindings/go
       - name: Update retain tests
-        if: ${{ needs.setup.outputs.core_affected == 'true' }}
+        if: needs.setup.outputs.core_affected == 'true'
         run: node scripts/ci_retain_tests.mjs
       - name: Prettier files
         run: node scripts/pretty.mjs --clang-format=clang-format-18
@@ -712,19 +712,19 @@ jobs:
       - name: Update README files for bindings
         run: node scripts/readme.mjs
       - name: Download wasm artifact
-        if: ${{ needs.setup.outputs.wasm_affected == 'true' }}
+        if: needs.setup.outputs.wasm_affected == 'true'
         uses: actions/download-artifact@v8
         with:
           name: wasm
           path: bindings/wasm/bin
       - name: Download all java artifacts
-        if: ${{ needs.setup.outputs.java_affected == 'true' }}
+        if: needs.setup.outputs.java_affected == 'true'
         uses: actions/download-artifact@v8
         with:
           pattern: java-*
           path: java-artifacts
       - name: Modify bindings.zip
-        if: ${{ needs.setup.outputs.java_affected == 'true' }}
+        if: needs.setup.outputs.java_affected == 'true'
         run: |
           node scripts/ci_validate_java_artifacts.mjs
           mv ./java-artifacts/**/*.{dll,so,dylib} .
@@ -737,7 +737,7 @@ jobs:
           git_user_signingkey: true
           git_commit_gpgsign: true
       - name: Push new commit
-        if: ${{ github.event_name == 'workflow_dispatch' }}
+        if: github.event_name == 'workflow_dispatch'
         uses: EndBug/add-and-commit@v11
         with:
           commit: -S
@@ -745,7 +745,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Override HEAD commit
-        if: ${{ github.event_name != 'workflow_dispatch' }}
+        if: github.event_name != 'workflow_dispatch'
         uses: EndBug/add-and-commit@v11
         with:
           commit: -S --amend --no-edit --no-reset-author
@@ -754,27 +754,27 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Download coverage artifact
-        if: ${{ needs.setup.outputs.core_affected == 'true' }}
+        if: needs.setup.outputs.core_affected == 'true'
         uses: actions/download-artifact@v8
         with:
           name: coverage
           path: core
       - name: Upload coverage results to Codecov
-        if: ${{ needs.setup.outputs.core_affected == 'true' }}
+        if: needs.setup.outputs.core_affected == 'true'
         uses: codecov/codecov-action@v7
         with:
           files: core/lcov.info
           fail_ci_if_error: true
           token: ${{ secrets.CODECOV_TOKEN }}
       - name: Upload coverage results to Codacy
-        if: ${{ needs.setup.outputs.core_affected == 'true' }}
+        if: needs.setup.outputs.core_affected == 'true'
         uses: codacy/codacy-coverage-reporter-action@v1
         with:
           coverage-reports: core/lcov.info
           project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
   pages:
     name: Deploy to GitHub Pages
-    if: ${{ always() && github.event_name != 'pull_request' && (needs.setup.outputs.wasm_affected == 'true' || needs.setup.outputs.native_docs_affected == 'true') }}
+    if: always() && github.event_name != 'pull_request' && (needs.setup.outputs.wasm_affected == 'true' || needs.setup.outputs.native_docs_affected == 'true')
     needs:
       - setup
       - commit
@@ -796,7 +796,7 @@ jobs:
       - name: Setup Doxygen
         uses: ssciwr/doxygen-install@v2
       - name: Download wasm artifact
-        if: ${{ needs.setup.outputs.wasm_affected == 'true' }}
+        if: needs.setup.outputs.wasm_affected == 'true'
         uses: actions/download-artifact@v8
         with:
           name: wasm
@@ -839,7 +839,7 @@ jobs:
       - go-test
       - commit
       - pages
-    if: ${{ always() && github.event_name != 'pull_request' && needs.setup.outputs.release_version != 'null' }}
+    if: always() && github.event_name != 'pull_request' && needs.setup.outputs.release_version != 'null'
     environment: npm-publish
     env:
       JRELEASER_MAVENCENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_NAME }}
@@ -871,21 +871,21 @@ jobs:
       - name: Modify artifacts
         run: node scripts/ci_artifacts.mjs
       - name: Install node dependencies
-        if: ${{ needs.setup.outputs.publish_node == 'true' }}
+        if: needs.setup.outputs.publish_node == 'true'
         run: npm i
         working-directory: bindings/node
       - name: Move node artifacts
-        if: ${{ needs.setup.outputs.publish_node == 'true' }}
+        if: needs.setup.outputs.publish_node == 'true'
         run: npm run artifacts
         working-directory: bindings/node
       - name: Publish Node.js binding
-        if: ${{ needs.setup.outputs.publish_node == 'true' }}
+        if: needs.setup.outputs.publish_node == 'true'
         run: npm publish --access public
         working-directory: bindings/node
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Prepare Java binding
-        if: ${{ needs.setup.outputs.java_affected == 'true' }}
+        if: needs.setup.outputs.java_affected == 'true'
         run: |
           unzip ./bin/bindings.zip -d ./bin
           chmod +x ./gradlew
@@ -893,16 +893,16 @@ jobs:
           ./gradlew clean build publish -x test
         working-directory: bindings/java
       - name: Publish Java binding
-        if: ${{ needs.setup.outputs.publish_java == 'true' }}
+        if: needs.setup.outputs.publish_java == 'true'
         run: ./gradlew jreleaserFullRelease
         continue-on-error: true
         working-directory: bindings/java
       - name: Move jar file
-        if: ${{ needs.setup.outputs.java_affected == 'true' }}
+        if: needs.setup.outputs.java_affected == 'true'
         run: mv ./build/libs/decancer-${{ needs.setup.outputs.release_version }}.jar ../../decancer.jar
         working-directory: bindings/java
       - name: Import Actions GPG key
-        if: ${{ needs.setup.outputs.create_release == 'true' }}
+        if: needs.setup.outputs.create_release == 'true'
         uses: crazy-max/ghaction-import-gpg@v7
         with:
           gpg_private_key: ${{ secrets.CI_GPG_PRIVATE_KEY }}
@@ -910,7 +910,7 @@ jobs:
           git_user_signingkey: true
           git_tag_gpgsign: true
       - name: Create GitHub Tag
-        if: ${{ needs.setup.outputs.create_release == 'true' }}
+        if: needs.setup.outputs.create_release == 'true'
         uses: rickstaa/action-create-tag@v1
         with:
           message: "This is the GitHub Release for decancer v${{ needs.setup.outputs.release_version }}."
@@ -918,7 +918,7 @@ jobs:
           gpg_private_key: ${{ secrets.CI_GPG_PRIVATE_KEY }}
           gpg_passphrase: ${{ secrets.CI_GPG_PASS }}
       - name: Create GitHub Release
-        if: ${{ needs.setup.outputs.create_release == 'true' }}
+        if: needs.setup.outputs.create_release == 'true'
         uses: softprops/action-gh-release@v3
         with:
           body: "This is the GitHub Release for decancer v${{ needs.setup.outputs.release_version }}."
