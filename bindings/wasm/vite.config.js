@@ -26,7 +26,7 @@ export default defineConfig({
       banner: {
         commentStyle: 'ignored',
         content:
-          'SPDX-License-Identifier: MIT\nSPDX-FileCopyrightText: 2021-2026 null8626'
+          'SPDX-License-Identifier: MIT\nSPDX-FileCopyrightText: 2021-2027 null8626'
       }
     })
   ],

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2021-2026 null8626
+// SPDX-FileCopyrightText: 2021-2027 null8626
 
 const { strict, strictEqual } = require('node:assert')
 const { describe, it } = require('node:test')

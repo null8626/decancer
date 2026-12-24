@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2021-2026 null8626
+// SPDX-FileCopyrightText: 2021-2027 null8626
 
 /**
  * @module decancer
  * @file decancer.h
  * @brief A library that detects and filters common unicode confusables/homoglyphs.
  * @author null8626
- * @copyright Copyright (c) 2021-2026 null8626
- * @date 2026-09-15
+ * @copyright Copyright (c) 2021-2027 null8626
+ * @date 2026-12-25
  * @version 4.0.0
  */
 

@@ -170,7 +170,7 @@ Tip: You can shrink the size of the resulting JAR file by removing binaries in t
 - [Download for ARM64 Android](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-linux-android.zip)
 - [Download for ARM64 Windows MSVC](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-pc-windows-msvc.zip)
 - [Download for ARM64 Linux (kernel 4.1+, glibc 2.17+)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-unknown-linux-gnu.zip)
-- [Download for ARM64 Linux with MUSL 1.2.5](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-unknown-linux-musl.zip)
+- [Download for ARM64 Linux with MUSL 4.0.0](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-unknown-linux-musl.zip)
 - [Download for ARMv6 Linux (kernel 3.2+, glibc 2.17)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-arm-unknown-linux-gnueabi.zip)
 - [Download for ARMv5TE Linux (kernel 4.4+, glibc 2.23)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-armv5te-unknown-linux-gnueabi.zip)
 - [Download for ARMv7-A Android](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-armv7-linux-androideabi.zip)
@@ -191,7 +191,7 @@ Tip: You can shrink the size of the resulting JAR file by removing binaries in t
 - [Download for 64-bit x86 FreeBSD](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-freebsd.zip)
 - [Download for 64-bit illumos](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-illumos.zip)
 - [Download for 64-bit Linux (kernel 3.2+, glibc 2.17+)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-linux-gnu.zip)
-- [Download for 64-bit Linux with MUSL 1.2.5](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-linux-musl.zip)
+- [Download for 64-bit Linux with MUSL 4.0.0](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-linux-musl.zip)
 
 ### Building from source
 

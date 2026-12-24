@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2021-2026 null8626
+// SPDX-FileCopyrightText: 2021-2027 null8626
 
 package io.github.null8626.decancer;
 
@@ -7,7 +7,7 @@ package io.github.null8626.decancer;
  * A cure suggestion by decancer.
  *
  * @author null8626
- * @version 4.1.0
+ * @version 4.0.0
  * @since 4.1.0
  */
 public class CureSuggestion {

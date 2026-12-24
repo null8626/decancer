@@ -1,7 +1,7 @@
 plugins {
   id 'java-library'
   id 'maven-publish'
-  id 'org.jreleaser' version '1.27.0'
+  id 'org.jreleaser' version '4.0.0'
 }
 
 group = 'io.github.null8626'
@@ -79,7 +79,7 @@ jreleaser {
     longDescription = 'A library that detects and filters common unicode confusables/homoglyphs. By default, the library supports filtering over 220,000 unicode codepoints and reordering right-to-left text as it were to be rendered graphically.'
     license = 'MIT'
     inceptionYear = '2021'
-    copyright = 'Copyright (c) 2021-2026 null8626'
+    copyright = 'Copyright (c) 2021-2027 null8626'
   }
 
   signing {
@@ -127,7 +127,7 @@ java {
   javadoc {
     title = '<h1>Decancer</h1>'
 
-    options.bottom = '<i>Copyright &#169; 2021-2026 null8626. All Rights Reserved.</i>'
+    options.bottom = '<i>Copyright &#169; 2021-2027 null8626. All Rights Reserved.</i>'
     options.encoding = 'UTF-8'
     options.docEncoding = 'UTF-8'
     options.charSet = 'UTF-8'
