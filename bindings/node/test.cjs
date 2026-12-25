@@ -10,8 +10,8 @@ class TestContext {
   #input
   #inner
 
-  constructor() {
-    this.#input = 'vＥⓡ𝔂 𝔽𝕌Ňℕｙ ţ乇𝕏𝓣'
+  constructor(input) {
+    this.#input = input
     this.#inner = decancer(this.#input)
   }
 
@@ -60,7 +60,7 @@ class TestContext {
 }
 
 describe('cure', () => {
-  new TestContext()
+  new TestContext('vＥⓡ𝔂 𝔽𝕌Ňℕｙ ţ乇𝕏𝓣')
     .test('equals', true, 'very funny text')
     .test('startsWith', true, 'very')
     .test('endsWith', true, 'text')

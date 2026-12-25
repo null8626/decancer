@@ -73,9 +73,9 @@ server.on('message', async message => {
           #input
           #object
 
-          constructor() {
+          constructor(input) {
             this.#err = null
-            this.#input = 'vＥⓡ𝔂 𝔽𝕌Ňℕｙ ţ乇𝕏𝓣'
+            this.#input = input
             this.#object = decancer(this.#input)
           }
 
@@ -286,7 +286,7 @@ server.on('message', async message => {
             local: true
           })
 
-          return new TestContext()
+          return new TestContext('vＥⓡ𝔂 𝔽𝕌Ňℕｙ ţ乇𝕏𝓣')
             .test(true, 'equals', 'very funny text')
             .test(true, 'startsWith', 'very')
             .test(true, 'endsWith', 'text')
