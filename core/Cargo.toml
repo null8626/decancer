@@ -1,6 +1,6 @@
 [package]
 name = "decancer"
-version = "4.0.0"
+version = "4.1.0"
 edition = "2024"
 authors = ["null (https://github.com/null8626)"]
 description = "A library that detects and filters common unicode confusables/homoglyphs."

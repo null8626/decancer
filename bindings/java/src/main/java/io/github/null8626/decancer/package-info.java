@@ -5,7 +5,7 @@
  * A library that detects and filters common unicode confusables/homoglyphs.
  *
  * @author null8626
- * @version 4.0.0
+ * @version 4.1.0
  * @since 3.0.1
  */
 package io.github.null8626.decancer;

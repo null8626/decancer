@@ -8,7 +8,7 @@
  * @author null8626
  * @copyright Copyright (c) 2021-2027 null8626
  * @date 2026-12-25
- * @version 4.0.0
+ * @version 4.1.0
  */
 
 #ifndef __DECANCER_H__
@@ -32,7 +32,7 @@
  * @see DECANCER_VERSION_PATCH
  * @since 3.2.2
  */
-#define DECANCER_VERSION 0x040000
+#define DECANCER_VERSION 0x040100
 
 /**
  * @brief The current major version used by this library.

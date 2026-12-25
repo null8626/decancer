@@ -1,6 +1,6 @@
 {
   "name": "decancer",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "A library that detects and filters common unicode confusables/homoglyphs.",
   "author": "null8626",
   "keywords": [

@@ -33,7 +33,7 @@ A library that detects and filters common unicode confusables/homoglyphs.
 In your `Cargo.toml`:
 
 ```toml
-decancer = "4.0.0"
+decancer = "4.1.0"
 ```
 ## Examples
 For more information, please read the [documentation](https://docs.rs/decancer).

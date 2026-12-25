@@ -1,6 +1,6 @@
 {
   "name": "@vierofernando/decancer-win32-arm64-msvc",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "os": [
     "win32"
   ],

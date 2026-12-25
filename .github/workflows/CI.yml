@@ -232,7 +232,7 @@ jobs:
         run: mkdir artifacts
         shell: bash
       - name: Build with cross
-        if: !matrix.settings.build
+        if: ${{ !matrix.settings.build }}
         uses: houseabsolute/actions-rust-cross@v1
         with:
           args: '--release --target-dir=.'
@@ -247,12 +247,12 @@ jobs:
           options: '--user 0:0 -v ${{ github.workspace }}/bindings/java/.cargo/registry/cache:/root/.cargo/registry/cache -v ${{ github.workspace }}/bindings/java/.cargo/registry/index:/root/.cargo/registry/index -v ${{ github.workspace }}:${{ github.workspace }} -w ${{ github.workspace}}/bindings/java'
           run: ${{ matrix.settings.build }}
       - name: Build
-        if: !matrix.settings.docker && matrix.settings.build
+        if: ${{ !matrix.settings.docker && matrix.settings.build }}
         run: ${{ matrix.settings.build }}
         shell: bash
         working-directory: bindings/java
       - name: Move and rename binaries
-        if: !matrix.settings.build
+        if: ${{ !matrix.settings.build }}
         run: node scripts/ci_native_artifacts.mjs ${{ matrix.settings.target }} --java
         shell: bash
       - name: Upload artifact
@@ -379,11 +379,11 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
       - name: Make artifacts directory
-        if: !matrix.settings.build || needs.setup.outputs.create_release == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu'
+        if: ${{ !matrix.settings.build || needs.setup.outputs.create_release == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu' }}
         run: mkdir artifacts
         shell: bash
       - name: Build with cross
-        if: !matrix.settings.build
+        if: ${{ !matrix.settings.build }}
         uses: houseabsolute/actions-rust-cross@v1
         with:
           working-directory: bindings/native
@@ -398,12 +398,12 @@ jobs:
           options: '--user 0:0 -v ${{ github.workspace }}/bindings/native/.cargo/registry/cache:/root/.cargo/registry/cache -v ${{ github.workspace }}/bindings/native/.cargo/registry/index:/root/.cargo/registry/index -v ${{ github.workspace }}:${{ github.workspace }} -w ${{ github.workspace}}/bindings/native'
           run: ${{ matrix.settings.build }}
       - name: Build
-        if: !matrix.settings.docker && matrix.settings.build
+        if: ${{ !matrix.settings.docker && matrix.settings.build }}
         run: ${{ matrix.settings.build }}
         shell: bash
         working-directory: bindings/native
       - name: Move binaries
-        if: !matrix.settings.build
+        if: ${{ !matrix.settings.build }}
         run: node scripts/ci_native_artifacts.mjs ${{ matrix.settings.target }}
         shell: bash
       - name: Upload artifact

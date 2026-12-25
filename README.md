@@ -45,7 +45,7 @@ A library that detects and filters common unicode confusables/homoglyphs.
 In your `Cargo.toml`:
 
 ```toml
-decancer = "4.0.0"
+decancer = "4.1.0"
 ```
 
 <!---[ end, begin DECANCER_GLOBAL ]--->
@@ -81,7 +81,7 @@ In your code:
 
 ```html
 <script type="module">
-  import init from 'https://cdn.jsdelivr.net/gh/null8626/decancer@v4.0.0/bindings/wasm/bin/decancer.min.js'
+  import init from 'https://cdn.jsdelivr.net/gh/null8626/decancer@v4.1.0/bindings/wasm/bin/decancer.min.js'
 
   const decancer = await init()
 </script>
@@ -93,7 +93,7 @@ In your code:
 
 ### As a JAR file
 
-[You can download the latest JAR file here.](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer.jar)
+[You can download the latest JAR file here.](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer.jar)
 
 ### As a dependency
 
@@ -106,7 +106,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'io.github.null8626:decancer:4.0.0'
+  implementation 'io.github.null8626:decancer:4.1.0'
 }
 ```
 
@@ -128,7 +128,7 @@ In your `pom.xml`:
   <dependency>
     <groupId>io.github.null8626</groupId>
     <artifactId>decancer</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
   </dependency>
 </dependencies>
 ```
@@ -138,7 +138,7 @@ In your `pom.xml`:
 Windows:
 
 ```bat
-> git clone https://github.com/null8626/decancer.git --branch v4.0.0 --depth 1
+> git clone https://github.com/null8626/decancer.git --branch v4.1.0 --depth 1
 > cd decancer/bindings/java
 > powershell -NoLogo -NoProfile -NonInteractive -Command "Expand-Archive -Path .\bin\bindings.zip -DestinationPath .\bin -Force"
 > gradle build -x test
@@ -147,7 +147,7 @@ Windows:
 macOS/Linux:
 
 ```console
-git clone https://github.com/null8626/decancer.git --branch v4.0.0 --depth 1
+git clone https://github.com/null8626/decancer.git --branch v4.1.0 --depth 1
 cd decancer/bindings/java
 unzip ./bin/bindings.zip -d ./bin
 chmod +x ./gradlew
@@ -163,42 +163,42 @@ Tip: You can shrink the size of the resulting JAR file by removing binaries in t
 
 ### Download
 
-- [Header file](https://raw.githubusercontent.com/null8626/decancer/v4.0.0/bindings/native/decancer.h)
-- [Download for ARM64 macOS (11.0+, Big Sur+)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-apple-darwin.zip)
-- [Download for ARM64 iOS](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-apple-ios.zip)
-- [Download for Apple iOS Simulator on ARM64](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-apple-ios-sim.zip)
-- [Download for ARM64 Android](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-linux-android.zip)
-- [Download for ARM64 Windows MSVC](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-pc-windows-msvc.zip)
-- [Download for ARM64 Linux (kernel 4.1+, glibc 2.17+)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-unknown-linux-gnu.zip)
-- [Download for ARM64 Linux with MUSL 4.0.0](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-unknown-linux-musl.zip)
-- [Download for ARMv6 Linux (kernel 3.2+, glibc 2.17)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-arm-unknown-linux-gnueabi.zip)
-- [Download for ARMv5TE Linux (kernel 4.4+, glibc 2.23)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-armv5te-unknown-linux-gnueabi.zip)
-- [Download for ARMv7-A Android](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-armv7-linux-androideabi.zip)
-- [Download for ARMv7-A Linux (kernel 4.15+, glibc 2.27)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-armv7-unknown-linux-gnueabi.zip)
-- [Download for ARMv7-A Linux, hardfloat (kernel 3.2+, glibc 2.17)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-armv7-unknown-linux-gnueabihf.zip)
-- [Download for 32-bit Linux (kernel 3.2+, glibc 2.17, original Pentium)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-i586-unknown-linux-gnu.zip)
-- [Download for 32-bit MSVC (Windows 10+, Windows Server 2016+, Pentium 4)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-i686-pc-windows-msvc.zip)
-- [Download for 32-bit x86 FreeBSD (Pentium 4)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-i686-unknown-freebsd.zip)
-- [Download for 32-bit Linux (kernel 3.2+, glibc 2.17+, Pentium 4)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-i686-unknown-linux-gnu.zip)
-- [Download for PPC64LE Linux (kernel 3.10+, glibc 2.17)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-powerpc64le-unknown-linux-gnu.zip)
-- [Download for RISC-V Linux (kernel 4.20+, glibc 2.29)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-riscv64gc-unknown-linux-gnu.zip)
-- [Download for S390x Linux (kernel 3.2+, glibc 2.17)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-s390x-unknown-linux-gnu.zip)
-- [Download for SPARC V9 Solaris 11.4](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-sparcv9-sun-solaris.zip)
-- [Download for Thumb2-mode ARMv7-A Linux with NEON (kernel 4.4+, glibc 2.23)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-thumbv7neon-unknown-linux-gnueabihf.zip)
-- [Download for 64-bit macOS (10.12+, Sierra+)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-apple-darwin.zip)
-- [Download for 64-bit x86 iOS](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-apple-ios.zip)
-- [Download for 64-bit MSVC (Windows 10+, Windows Server 2016+)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-pc-windows-msvc.zip)
-- [Download for 64-bit x86 FreeBSD](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-freebsd.zip)
-- [Download for 64-bit illumos](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-illumos.zip)
-- [Download for 64-bit Linux (kernel 3.2+, glibc 2.17+)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-linux-gnu.zip)
-- [Download for 64-bit Linux with MUSL 4.0.0](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-linux-musl.zip)
+- [Header file](https://raw.githubusercontent.com/null8626/decancer/v4.1.0/bindings/native/decancer.h)
+- [Download for ARM64 macOS (11.0+, Big Sur+)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-aarch64-apple-darwin.zip)
+- [Download for ARM64 iOS](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-aarch64-apple-ios.zip)
+- [Download for Apple iOS Simulator on ARM64](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-aarch64-apple-ios-sim.zip)
+- [Download for ARM64 Android](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-aarch64-linux-android.zip)
+- [Download for ARM64 Windows MSVC](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-aarch64-pc-windows-msvc.zip)
+- [Download for ARM64 Linux (kernel 4.1+, glibc 2.17+)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-aarch64-unknown-linux-gnu.zip)
+- [Download for ARM64 Linux with MUSL 4.1.0](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-aarch64-unknown-linux-musl.zip)
+- [Download for ARMv6 Linux (kernel 3.2+, glibc 2.17)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-arm-unknown-linux-gnueabi.zip)
+- [Download for ARMv5TE Linux (kernel 4.4+, glibc 2.23)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-armv5te-unknown-linux-gnueabi.zip)
+- [Download for ARMv7-A Android](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-armv7-linux-androideabi.zip)
+- [Download for ARMv7-A Linux (kernel 4.15+, glibc 2.27)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-armv7-unknown-linux-gnueabi.zip)
+- [Download for ARMv7-A Linux, hardfloat (kernel 3.2+, glibc 2.17)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-armv7-unknown-linux-gnueabihf.zip)
+- [Download for 32-bit Linux (kernel 3.2+, glibc 2.17, original Pentium)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-i586-unknown-linux-gnu.zip)
+- [Download for 32-bit MSVC (Windows 10+, Windows Server 2016+, Pentium 4)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-i686-pc-windows-msvc.zip)
+- [Download for 32-bit x86 FreeBSD (Pentium 4)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-i686-unknown-freebsd.zip)
+- [Download for 32-bit Linux (kernel 3.2+, glibc 2.17+, Pentium 4)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-i686-unknown-linux-gnu.zip)
+- [Download for PPC64LE Linux (kernel 3.10+, glibc 2.17)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-powerpc64le-unknown-linux-gnu.zip)
+- [Download for RISC-V Linux (kernel 4.20+, glibc 2.29)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-riscv64gc-unknown-linux-gnu.zip)
+- [Download for S390x Linux (kernel 3.2+, glibc 2.17)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-s390x-unknown-linux-gnu.zip)
+- [Download for SPARC V9 Solaris 11.4](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-sparcv9-sun-solaris.zip)
+- [Download for Thumb2-mode ARMv7-A Linux with NEON (kernel 4.4+, glibc 2.23)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-thumbv7neon-unknown-linux-gnueabihf.zip)
+- [Download for 64-bit macOS (10.12+, Sierra+)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-x86_64-apple-darwin.zip)
+- [Download for 64-bit x86 iOS](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-x86_64-apple-ios.zip)
+- [Download for 64-bit MSVC (Windows 10+, Windows Server 2016+)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-x86_64-pc-windows-msvc.zip)
+- [Download for 64-bit x86 FreeBSD](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-x86_64-unknown-freebsd.zip)
+- [Download for 64-bit illumos](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-x86_64-unknown-illumos.zip)
+- [Download for 64-bit Linux (kernel 3.2+, glibc 2.17+)](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-x86_64-unknown-linux-gnu.zip)
+- [Download for 64-bit Linux with MUSL 4.1.0](https://github.com/null8626/decancer/releases/download/v4.1.0/decancer-x86_64-unknown-linux-musl.zip)
 
 ### Building from source
 
 Building from source requires [Rust v1.87 or later](https://rustup.rs/).
 
 ```console
-git clone https://github.com/null8626/decancer.git --branch v4.0.0 --depth 1
+git clone https://github.com/null8626/decancer.git --branch v4.1.0 --depth 1
 cd decancer/bindings/native
 cargo build --release
 ```
@@ -216,7 +216,7 @@ Building requires Rust v1.87 or later. Windows systems also require a MinGW comp
 In your shell:
 
 ```console
-git clone https://github.com/null8626/decancer.git --branch v4.0.0 --depth 1
+git clone https://github.com/null8626/decancer.git --branch v4.1.0 --depth 1
 cd decancer/bindings/go
 sudo -E "PATH=$PATH" go generate
 go install
@@ -325,7 +325,7 @@ console.log(cured2.toString())
     <br />
     <button id="cure" onclick="cure()">cure!</button>
     <script type="module">
-      import init from 'https://cdn.jsdelivr.net/gh/null8626/decancer@v4.0.0/bindings/wasm/bin/decancer.min.js'
+      import init from 'https://cdn.jsdelivr.net/gh/null8626/decancer@v4.1.0/bindings/wasm/bin/decancer.min.js'
     
       const decancer = await init()
     

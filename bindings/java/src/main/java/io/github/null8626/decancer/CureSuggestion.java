@@ -7,7 +7,7 @@ package io.github.null8626.decancer;
  * A cure suggestion by decancer.
  *
  * @author null8626
- * @version 4.0.0
+ * @version 4.1.0
  * @since 4.1.0
  */
 public class CureSuggestion {
