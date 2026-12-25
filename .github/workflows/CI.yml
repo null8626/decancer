@@ -98,7 +98,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26
       - name: Setup
         id: setup
         run: node scripts/ci_setup.mjs
@@ -169,13 +169,6 @@ jobs:
             host: ubuntu-latest
           - target: aarch64-unknown-linux-musl
             host: ubuntu-latest
-            docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-alpine
-            build: |
-              rustup update
-              rustup target add aarch64-unknown-linux-musl
-              cargo build --target aarch64-unknown-linux-musl --release
-              /aarch64-linux-musl-cross/bin/aarch64-linux-musl-strip ./target/aarch64-unknown-linux-musl/release/libdecancer.so
-              mv ./target/aarch64-unknown-linux-musl/release/libdecancer.so ../../artifacts/libdecancer-aarch64-unknown-linux-musl.so
           - target: arm-unknown-linux-gnueabi
             host: ubuntu-latest
           - target: armv5te-unknown-linux-gnueabi
@@ -202,12 +195,6 @@ jobs:
             host: ubuntu-latest
           - target: x86_64-unknown-linux-musl
             host: ubuntu-latest
-            docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-alpine
-            build: |
-              rustup update
-              cargo build --release
-              strip ./target/release/libdecancer.so
-              mv ./target/release/libdecancer.so ../../artifacts/libdecancer-x86_64-unknown-linux-musl.so
     steps:
       - name: Clone repository
         uses: actions/checkout@v7
@@ -225,34 +212,20 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
       - name: Make artifacts directory
         run: mkdir artifacts
         shell: bash
       - name: Build with cross
-        if: ${{ !matrix.settings.build }}
         uses: houseabsolute/actions-rust-cross@v1
         with:
           args: '--release --target-dir=.'
           command: build
           working-directory: bindings/java
           target: ${{ matrix.settings.target }}
-      - name: Build in docker
-        if: matrix.settings.docker && matrix.settings.build
-        uses: addnab/docker-run-action@v3
-        with:
-          image: ${{ matrix.settings.docker }}
-          options: '--user 0:0 -v ${{ github.workspace }}/bindings/java/.cargo/registry/cache:/root/.cargo/registry/cache -v ${{ github.workspace }}/bindings/java/.cargo/registry/index:/root/.cargo/registry/index -v ${{ github.workspace }}:${{ github.workspace }} -w ${{ github.workspace}}/bindings/java'
-          run: ${{ matrix.settings.build }}
-      - name: Build
-        if: ${{ !matrix.settings.docker && matrix.settings.build }}
-        run: ${{ matrix.settings.build }}
-        shell: bash
-        working-directory: bindings/java
       - name: Move and rename binaries
-        if: ${{ !matrix.settings.build }}
         run: node scripts/ci_native_artifacts.mjs ${{ matrix.settings.target }} --java
         shell: bash
       - name: Upload artifact
@@ -303,13 +276,6 @@ jobs:
             host: ubuntu-latest
           - target: aarch64-unknown-linux-musl
             host: ubuntu-latest
-            docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-alpine
-            build: |
-              rustup update
-              rustup target add aarch64-unknown-linux-musl
-              cargo build --target aarch64-unknown-linux-musl --release
-              /aarch64-linux-musl-cross/bin/aarch64-linux-musl-strip ./target/aarch64-unknown-linux-musl/release/*.so
-              mv ./target/aarch64-unknown-linux-musl/release/*.so ../../artifacts
           - target: arm-unknown-linux-gnueabi
             host: ubuntu-latest
           - target: armv5te-unknown-linux-gnueabi
@@ -361,12 +327,6 @@ jobs:
             host: ubuntu-latest
           - target: x86_64-unknown-linux-musl
             host: ubuntu-latest
-            docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-alpine
-            build: |
-              rustup update
-              cargo build --release
-              strip ./target/release/*.so
-              mv ./target/release/*.so ../../artifacts
     steps:
       - name: Clone repository
         uses: actions/checkout@v7
@@ -375,7 +335,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
       - name: Make artifacts directory
@@ -390,15 +350,8 @@ jobs:
           args: '--release --target-dir=.'
           command: build
           target: ${{ matrix.settings.target }}
-      - name: Build in docker
-        if: matrix.settings.docker && matrix.settings.build
-        uses: addnab/docker-run-action@v3
-        with:
-          image: ${{ matrix.settings.docker }}
-          options: '--user 0:0 -v ${{ github.workspace }}/bindings/native/.cargo/registry/cache:/root/.cargo/registry/cache -v ${{ github.workspace }}/bindings/native/.cargo/registry/index:/root/.cargo/registry/index -v ${{ github.workspace }}:${{ github.workspace }} -w ${{ github.workspace}}/bindings/native'
-          run: ${{ matrix.settings.build }}
       - name: Build
-        if: ${{ !matrix.settings.docker && matrix.settings.build }}
+        if: matrix.settings.build
         run: ${{ matrix.settings.build }}
         shell: bash
         working-directory: bindings/native
@@ -428,7 +381,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26
       - name: Download artifact
         uses: actions/download-artifact@v8
         with:
@@ -518,17 +471,18 @@ jobs:
         if: matrix.settings.target != 'freebsd-x64'
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26
       - name: Setup Rust
         if: matrix.settings.target != 'freebsd-x64'
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.settings.target }}
+          toolchain: 1.97.0
       - name: Setup Zig
         if: contains(matrix.settings.target, 'musl')
         uses: mlugg/setup-zig@v2
         with:
-          version: 0.14.1
+          version: 0.15.2
       - name: Setup cargo-zigbuild
         uses: taiki-e/install-action@v2.87.26
         if: contains(matrix.settings.target, 'musl')
@@ -536,16 +490,6 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         with:
           tool: cargo-zigbuild
-      - name: Configure Node.js (windows x86)
-        if: matrix.settings.target == 'i686-pc-windows-msvc'
-        run: npm config set cpu "ia32"
-        shell: bash
-      - name: Setup Node.js (windows x86)
-        if: matrix.settings.target == 'i686-pc-windows-msvc'
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22.x
-          architecture: x86
       - name: Install dependencies
         if: matrix.settings.target != 'freebsd-x64'
         run: npm i
@@ -558,16 +502,16 @@ jobs:
       - name: Build for FreeBSD
         id: build
         if: matrix.settings.target == 'freebsd-x64'
-        uses: cross-platform-actions/action@v1.6.0
+        uses: cross-platform-actions/action@v1.9.0
         with:
           operating_system: freebsd
-          version: '13.3'
+          version: '15.0'
           memory: 8G
           cpu_count: 3
           environment_variables: DEBUG RUSTUP_IO_THREADS
           shell: bash
           run: |
-            sudo pkg install -y -f curl node libnghttp2 npm
+            sudo pkg install -y -f curl node libnghttp2 npm cmake
             curl https://sh.rustup.rs -sSf --output rustup.sh
             sh rustup.sh -y --profile minimal --default-toolchain stable
             source "$HOME/.cargo/env"
@@ -606,7 +550,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26
       - name: Install dependencies
         run: npm i
         working-directory: bindings/node
@@ -635,7 +579,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26
       - name: Setup wasm-pack
         run: |
           curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
@@ -675,7 +619,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26
       - name: Setup Clang
         if: needs.setup.outputs.native_affected == 'true'
         run: |
@@ -793,7 +737,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26
       - name: Setup Doxygen
         uses: ssciwr/doxygen-install@v2
       - name: Download wasm artifact
