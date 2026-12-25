@@ -20,7 +20,7 @@
 A library that detects and filters common unicode confusables/homoglyphs.
 
 - Its core is written in [Rust](https://www.rust-lang.org) and utilizes a form of [**Binary Search**](https://en.wikipedia.org/wiki/Binary_search_algorithm) to ensure speed!
-- By default, it's capable of filtering **222,585 (19.98%) different unicode codepoints** like:
+- By default, it's capable of filtering **222,634 (19.98%) different unicode codepoints** like:
   - All [whitespace characters](https://en.wikipedia.org/wiki/Whitespace_character)
   - All [diacritics](https://en.wikipedia.org/wiki/Diacritic), this also eliminates all forms of [Zalgo text](https://en.wikipedia.org/wiki/Zalgo_text)
   - Most [leetspeak characters](https://en.wikipedia.org/wiki/Leet)
@@ -39,7 +39,7 @@ A library that detects and filters common unicode confusables/homoglyphs.
 - [Download for ARM64 Android](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-linux-android.zip)
 - [Download for ARM64 Windows MSVC](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-pc-windows-msvc.zip)
 - [Download for ARM64 Linux (kernel 4.1+, glibc 2.17+)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-unknown-linux-gnu.zip)
-- [Download for ARM64 Linux with MUSL 1.2.5](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-unknown-linux-musl.zip)
+- [Download for ARM64 Linux with MUSL 4.0.0](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-aarch64-unknown-linux-musl.zip)
 - [Download for ARMv6 Linux (kernel 3.2+, glibc 2.17)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-arm-unknown-linux-gnueabi.zip)
 - [Download for ARMv5TE Linux (kernel 4.4+, glibc 2.23)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-armv5te-unknown-linux-gnueabi.zip)
 - [Download for ARMv7-A Android](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-armv7-linux-androideabi.zip)
@@ -60,7 +60,7 @@ A library that detects and filters common unicode confusables/homoglyphs.
 - [Download for 64-bit x86 FreeBSD](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-freebsd.zip)
 - [Download for 64-bit illumos](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-illumos.zip)
 - [Download for 64-bit Linux (kernel 3.2+, glibc 2.17+)](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-linux-gnu.zip)
-- [Download for 64-bit Linux with MUSL 1.2.5](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-linux-musl.zip)
+- [Download for 64-bit Linux with MUSL 4.0.0](https://github.com/null8626/decancer/releases/download/v4.0.0/decancer-x86_64-unknown-linux-musl.zip)
 
 ### Building from source
 
