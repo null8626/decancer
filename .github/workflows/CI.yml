@@ -98,7 +98,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: latest
       - name: Setup
         id: setup
         run: node scripts/ci_setup.mjs
@@ -136,7 +136,7 @@ jobs:
       - name: Setup Rust packages
         run: |
           curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
-          cargo binstall cargo-feature-combinations cargo-tarpaulin
+          cargo binstall --no-confirm --disable-telemetry cargo-feature-combinations cargo-tarpaulin
       - name: Run clippy
         run: cargo-fc clippy -- -D warnings
         working-directory: core
@@ -169,13 +169,6 @@ jobs:
             host: ubuntu-latest
           - target: aarch64-unknown-linux-musl
             host: ubuntu-latest
-            docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-alpine
-            build: |
-              rustup update
-              rustup target add aarch64-unknown-linux-musl
-              cargo build --target aarch64-unknown-linux-musl --release
-              /aarch64-linux-musl-cross/bin/aarch64-linux-musl-strip ./target/aarch64-unknown-linux-musl/release/libdecancer.so
-              mv ./target/aarch64-unknown-linux-musl/release/libdecancer.so ../../artifacts/libdecancer-aarch64-unknown-linux-musl.so
           - target: arm-unknown-linux-gnueabi
             host: ubuntu-latest
           - target: armv5te-unknown-linux-gnueabi
@@ -202,12 +195,6 @@ jobs:
             host: ubuntu-latest
           - target: x86_64-unknown-linux-musl
             host: ubuntu-latest
-            docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-alpine
-            build: |
-              rustup update
-              cargo build --release
-              strip ./target/release/libdecancer.so
-              mv ./target/release/libdecancer.so ../../artifacts/libdecancer-x86_64-unknown-linux-musl.so
     steps:
       - name: Clone repository
         uses: actions/checkout@v7
@@ -215,46 +202,57 @@ jobs:
           fetch-depth: 1
       - name: Setup Java
         if: matrix.settings.target == 'x86_64-unknown-linux-gnu'
-        uses: actions/setup-java@v6.0.1
+        uses: actions/setup-java@v6
         with:
           distribution: oracle
-          java-version: 25
+          java-version: latest
       - name: Setup Gradle
         if: matrix.settings.target == 'x86_64-unknown-linux-gnu'
         uses: gradle/actions/setup-gradle@v6
       - name: Setup Node.js
+        if: github.event_name != 'pull_request' || matrix.settings.target == 'x86_64-unknown-linux-gnu'
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: latest
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.settings.target }}
+          toolchain: 1.97.0
+      - name: Setup cargo-xwin
+        if: contains(matrix.settings.target, 'windows-msvc')
+        run: |
+          curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
+          cargo binstall --no-confirm --disable-telemetry cargo-xwin
+      - name: Setup Zig
+        if: ${{ !contains(matrix.settings.target, 'windows-msvc') }}
+        uses: xyzzylabs/setup-zig@v1
+        with:
+          version: latest
+      - name: Setup cargo-zigbuild
+        if: ${{ !contains(matrix.settings.target, 'windows-msvc') }}
+        uses: taiki-e/install-action@v2
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          tool: cargo-zigbuild
+      - name: Setup macOS environment variables
+        if: contains(matrix.settings.target, 'darwin')
+        run: export SDKROOT=$(xcrun --sdk macosx --show-sdk-path)
       - name: Make artifacts directory
+        if: github.event_name != 'pull_request' || matrix.settings.target == 'x86_64-unknown-linux-gnu'
         run: mkdir artifacts
-        shell: bash
-      - name: Build with cross
-        if: ${{ !matrix.settings.build }}
-        uses: houseabsolute/actions-rust-cross@v1
-        with:
-          args: '--release --target-dir=.'
-          command: build
-          working-directory: bindings/java
-          target: ${{ matrix.settings.target }}
-      - name: Build in docker
-        if: matrix.settings.docker && matrix.settings.build
-        uses: addnab/docker-run-action@v3
-        with:
-          image: ${{ matrix.settings.docker }}
-          options: '--user 0:0 -v ${{ github.workspace }}/bindings/java/.cargo/registry/cache:/root/.cargo/registry/cache -v ${{ github.workspace }}/bindings/java/.cargo/registry/index:/root/.cargo/registry/index -v ${{ github.workspace }}:${{ github.workspace }} -w ${{ github.workspace}}/bindings/java'
-          run: ${{ matrix.settings.build }}
-      - name: Build
-        if: ${{ !matrix.settings.docker && matrix.settings.build }}
-        run: ${{ matrix.settings.build }}
-        shell: bash
+      - name: Build with cargo-xwin
+        if: contains(matrix.settings.target, 'windows-msvc')
+        run: cargo xwin build --target ${{ matrix.settings.target }} --release --target-dir .
+        working-directory: bindings/java
+      - name: Build with cargo-zigbuild
+        if: ${{ !contains(matrix.settings.target, 'windows-msvc') }}
+        run: cargo zigbuild --target ${{ matrix.settings.target }} --release --target-dir .
         working-directory: bindings/java
       - name: Move and rename binaries
-        if: ${{ !matrix.settings.build }}
+        if: github.event_name != 'pull_request' || matrix.settings.target == 'x86_64-unknown-linux-gnu'
         run: node scripts/ci_native_artifacts.mjs ${{ matrix.settings.target }} --java
-        shell: bash
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
@@ -303,13 +301,6 @@ jobs:
             host: ubuntu-latest
           - target: aarch64-unknown-linux-musl
             host: ubuntu-latest
-            docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-alpine
-            build: |
-              rustup update
-              rustup target add aarch64-unknown-linux-musl
-              cargo build --target aarch64-unknown-linux-musl --release
-              /aarch64-linux-musl-cross/bin/aarch64-linux-musl-strip ./target/aarch64-unknown-linux-musl/release/*.so
-              mv ./target/aarch64-unknown-linux-musl/release/*.so ../../artifacts
           - target: arm-unknown-linux-gnueabi
             host: ubuntu-latest
           - target: armv5te-unknown-linux-gnueabi
@@ -361,51 +352,56 @@ jobs:
             host: ubuntu-latest
           - target: x86_64-unknown-linux-musl
             host: ubuntu-latest
-            docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-alpine
-            build: |
-              rustup update
-              cargo build --release
-              strip ./target/release/*.so
-              mv ./target/release/*.so ../../artifacts
     steps:
       - name: Clone repository
         uses: actions/checkout@v7
         with:
           fetch-depth: 1
       - name: Setup Node.js
+        if: ${{ !matrix.settings.build }}
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: latest
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.settings.target }}
+          toolchain: 1.97.0
+      - name: Setup Zig
+        if: ${{ !matrix.settings.build && (contains(matrix.settings.target, 'linux') || contains(matrix.settings.target, 'darwin') || contains(matrix.settings.target, 'freebsd')) }}
+        uses: xyzzylabs/setup-zig@v1
+        with:
+          version: latest
+      - name: Setup cargo-zigbuild
+        uses: taiki-e/install-action@v2
+        if: ${{ !matrix.settings.build && (contains(matrix.settings.target, 'linux') || contains(matrix.settings.target, 'darwin') || contains(matrix.settings.target, 'freebsd')) }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          tool: cargo-zigbuild
       - name: Make artifacts directory
         if: ${{ !matrix.settings.build || needs.setup.outputs.create_release == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu' }}
         run: mkdir artifacts
+      - name: Build
+        if: matrix.settings.build
+        run: ${{ matrix.settings.build }}
         shell: bash
+        working-directory: bindings/native
       - name: Build with cross
-        if: ${{ !matrix.settings.build }}
+        if: ${{ !matrix.settings.build && !(contains(matrix.settings.target, 'linux') || contains(matrix.settings.target, 'darwin') || contains(matrix.settings.target, 'freebsd')) }}
         uses: houseabsolute/actions-rust-cross@v1
         with:
           working-directory: bindings/native
           args: '--release --target-dir=.'
           command: build
           target: ${{ matrix.settings.target }}
-      - name: Build in docker
-        if: matrix.settings.docker && matrix.settings.build
-        uses: addnab/docker-run-action@v3
-        with:
-          image: ${{ matrix.settings.docker }}
-          options: '--user 0:0 -v ${{ github.workspace }}/bindings/native/.cargo/registry/cache:/root/.cargo/registry/cache -v ${{ github.workspace }}/bindings/native/.cargo/registry/index:/root/.cargo/registry/index -v ${{ github.workspace }}:${{ github.workspace }} -w ${{ github.workspace}}/bindings/native'
-          run: ${{ matrix.settings.build }}
-      - name: Build
-        if: ${{ !matrix.settings.docker && matrix.settings.build }}
-        run: ${{ matrix.settings.build }}
-        shell: bash
+      - name: Build with cargo-zigbuild
+        if: ${{ !matrix.settings.build && (contains(matrix.settings.target, 'linux') || contains(matrix.settings.target, 'darwin') || contains(matrix.settings.target, 'freebsd')) }}
+        run: cargo zigbuild --target ${{ matrix.settings.target }} --release --target-dir .
         working-directory: bindings/native
       - name: Move binaries
         if: ${{ !matrix.settings.build }}
         run: node scripts/ci_native_artifacts.mjs ${{ matrix.settings.target }}
-        shell: bash
       - name: Upload artifact
         if: needs.setup.outputs.create_release == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu'
         uses: actions/upload-artifact@v7
@@ -428,7 +424,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: latest
       - name: Download artifact
         uses: actions/download-artifact@v8
         with:
@@ -518,34 +514,25 @@ jobs:
         if: matrix.settings.target != 'freebsd-x64'
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: latest
       - name: Setup Rust
         if: matrix.settings.target != 'freebsd-x64'
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.settings.target }}
+          toolchain: 1.97.0
       - name: Setup Zig
         if: contains(matrix.settings.target, 'musl')
-        uses: mlugg/setup-zig@v2
+        uses: xyzzylabs/setup-zig@v1
         with:
-          version: 0.14.1
+          version: latest
       - name: Setup cargo-zigbuild
-        uses: taiki-e/install-action@v2.87.26
+        uses: taiki-e/install-action@v2
         if: contains(matrix.settings.target, 'musl')
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
           tool: cargo-zigbuild
-      - name: Configure Node.js (windows x86)
-        if: matrix.settings.target == 'i686-pc-windows-msvc'
-        run: npm config set cpu "ia32"
-        shell: bash
-      - name: Setup Node.js (windows x86)
-        if: matrix.settings.target == 'i686-pc-windows-msvc'
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22.x
-          architecture: x86
       - name: Install dependencies
         if: matrix.settings.target != 'freebsd-x64'
         run: npm i
@@ -558,16 +545,16 @@ jobs:
       - name: Build for FreeBSD
         id: build
         if: matrix.settings.target == 'freebsd-x64'
-        uses: cross-platform-actions/action@v1.6.0
+        uses: cross-platform-actions/action@v1
         with:
           operating_system: freebsd
-          version: '13.3'
+          version: '15.0'
           memory: 8G
           cpu_count: 3
           environment_variables: DEBUG RUSTUP_IO_THREADS
           shell: bash
           run: |
-            sudo pkg install -y -f curl node libnghttp2 npm
+            sudo pkg install -y -f curl node libnghttp2 npm cmake
             curl https://sh.rustup.rs -sSf --output rustup.sh
             sh rustup.sh -y --profile minimal --default-toolchain stable
             source "$HOME/.cargo/env"
@@ -606,7 +593,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: latest
       - name: Install dependencies
         run: npm i
         working-directory: bindings/node
@@ -635,11 +622,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: latest
       - name: Setup wasm-pack
         run: |
           curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
-          cargo binstall wasm-pack
+          cargo binstall --no-confirm --disable-telemetry wasm-pack
       - name: Build wasm
         run: |
           npm i
@@ -675,19 +662,19 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: latest
       - name: Setup Clang
         if: needs.setup.outputs.native_affected == 'true'
         run: |
           wget https://apt.llvm.org/llvm.sh
           chmod u+x llvm.sh
-          sudo ./llvm.sh 18 all
+          sudo ./llvm.sh 23 all
       - name: Setup Java
         if: needs.setup.outputs.java_affected == 'true'
-        uses: actions/setup-java@v6.0.1
+        uses: actions/setup-java@v6
         with:
           distribution: oracle
-          java-version: 25
+          java-version: latest
       - name: Setup Gradle
         if: needs.setup.outputs.java_affected == 'true'
         uses: gradle/actions/setup-gradle@v6
@@ -764,7 +751,6 @@ jobs:
         uses: codecov/codecov-action@v7
         with:
           files: core/lcov.info
-          fail_ci_if_error: true
           report_type: coverage
           token: ${{ secrets.CODECOV_TOKEN }}
       - name: Upload coverage results to Codacy
@@ -793,7 +779,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: latest
       - name: Setup Doxygen
         uses: ssciwr/doxygen-install@v2
       - name: Download wasm artifact
@@ -856,14 +842,14 @@ jobs:
         with:
           fetch-depth: 1
       - name: Setup Java
-        uses: actions/setup-java@v6.3.0
+        uses: actions/setup-java@v6
         with:
           distribution: oracle
-          java-version: 25
+          java-version: latest
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 26
+          node-version: latest
           registry-url: https://registry.npmjs.org
       - name: Download all artifacts
         uses: actions/download-artifact@v8

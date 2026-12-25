@@ -1,2 +1,1 @@
-[target.aarch64-unknown-linux-musl]
-linker = "aarch64-linux-musl-gcc"
+../../native/.cargo/config.toml
