@@ -765,6 +765,7 @@ jobs:
         with:
           files: core/lcov.info
           fail_ci_if_error: true
+          report_type: coverage
           token: ${{ secrets.CODECOV_TOKEN }}
       - name: Upload coverage results to Codacy
         if: needs.setup.outputs.core_affected == 'true'
