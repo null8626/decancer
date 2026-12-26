@@ -130,9 +130,7 @@ function resolveBoundaries() {
 }
 
 function markAPIAsSelected(name) {
-  previousMarkedElem = [...document.querySelectorAll('#api')].find(
-    x => x.innerHTML === name
-  )
+  previousMarkedElem = [...document.querySelectorAll('#api')].find(x => x.innerHTML === name)
   previousMarkedElem.style.fontWeight = 'bold'
   elementsToScrollInto.push(previousMarkedElem)
   previousMarkedElem.scrollIntoView()
@@ -197,9 +195,9 @@ window.addEventListener('load', () => {
       }
 
       if (!foundMatchingHash) {
-        const matchingElement = [
-          ...document.querySelectorAll('.contents table tbody tr')
-        ].find(x => x.id === `r_${hash}`)
+        const matchingElement = [...document.querySelectorAll('.contents table tbody tr')].find(
+          x => x.id === `r_${hash}`
+        )
 
         if (matchingElement) {
           markAPIAsSelected(matchingElement.children[1].children[0].innerHTML)
@@ -237,8 +235,7 @@ window.addEventListener('load', () => {
     const stfu = [...document.querySelector('.contents').childNodes].find(
       n =>
         n.nodeType === Node.TEXT_NODE &&
-        n.nodeValue ===
-          'The documentation for this struct was generated from the following file:'
+        n.nodeValue === 'The documentation for this struct was generated from the following file:'
     )
 
     stfu.remove()
@@ -248,10 +245,7 @@ window.addEventListener('load', () => {
     let childFlag = false
 
     for (const child of [...document.querySelector('.contents').children]) {
-      if (
-        child.className === 'groupheader' &&
-        child.innerHTML === 'Detailed Description'
-      ) {
+      if (child.className === 'groupheader' && child.innerHTML === 'Detailed Description') {
         childFlag = true
         child.remove()
       } else if (childFlag && child.className === 'textblock') {

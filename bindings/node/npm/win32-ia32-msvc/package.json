@@ -1,6 +1,33 @@
 {
   "name": "@vierofernando/decancer-win32-ia32-msvc",
   "version": "4.1.0",
+  "description": "A library that detects and filters common unicode confusables/homoglyphs. (Binary port for win32-ia32-msvc)",
+  "keywords": [
+    "confusables",
+    "homoglyphs",
+    "moderation",
+    "sanitizer",
+    "security",
+    "string",
+    "unicode"
+  ],
+  "homepage": "https://github.com/null8626/decancer#readme",
+  "bugs": {
+    "url": "https://github.com/null8626/decancer/issues"
+  },
+  "license": "MIT",
+  "author": "null8626",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/null8626/decancer"
+  },
+  "funding": [
+    "https://github.com/sponsors/null8626",
+    "https://ko-fi.com/null8626"
+  ],
+  "files": [
+    "decancer.win32-ia32-msvc.node"
+  ],
   "os": [
     "win32"
   ],
@@ -8,34 +35,7 @@
     "ia32"
   ],
   "main": "decancer.win32-ia32-msvc.node",
-  "files": [
-    "decancer.win32-ia32-msvc.node"
-  ],
-  "license": "MIT",
   "engines": {
     "node": ">= 10"
-  },
-  "author": "null8626",
-  "homepage": "https://github.com/null8626/decancer#readme",
-  "description": "A library that detects and filters common unicode confusables/homoglyphs. (Binary port for win32-ia32-msvc)",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/null8626/decancer"
-  },
-  "bugs": {
-    "url": "https://github.com/null8626/decancer/issues"
-  },
-  "keywords": [
-    "security",
-    "unicode",
-    "homoglyphs",
-    "string",
-    "moderation",
-    "sanitizer",
-    "confusables"
-  ],
-  "funding": [
-    "https://github.com/sponsors/null8626",
-    "https://ko-fi.com/null8626"
-  ]
+  }
 }

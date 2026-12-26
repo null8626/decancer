@@ -21,9 +21,7 @@ function lookInside(fullPath) {
         return false
       }
     } else {
-      const pathSplitLength = fullPath
-        .replace(ROOT_DIR + sep, '')
-        .split(sep).length
+      const pathSplitLength = fullPath.replace(ROOT_DIR + sep, '').split(sep).length
 
       if (pathSplitLength < ne.length) {
         const joined = [ROOT_DIR]

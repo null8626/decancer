@@ -31,10 +31,7 @@ const PLATFORMS = {
 }
 
 function isMusl() {
-  if (
-    process.report == undefined ||
-    typeof process.report.getReport !== 'function'
-  ) {
+  if (process.report == undefined || typeof process.report.getReport !== 'function') {
     try {
       return readFileSync('/usr/bin/ldd', 'utf8').includes('musl')
     } catch {
@@ -58,15 +55,10 @@ let binding
 try {
   const data = PLATFORMS[process.platform][process.arch]
 
-  assert(
-    data != null,
-    `This platform (${process.platform} on a ${process.arch}) is not supported.`
-  )
+  assert(data != null, `This platform (${process.platform} on a ${process.arch}) is not supported.`)
 
   binding = getBinding(
-    typeof data === 'string'
-      ? data
-      : `${data.name}-${data.musl && isMusl() ? 'musl' : 'gnu'}`
+    typeof data === 'string' ? data : `${data.name}-${data.musl && isMusl() ? 'musl' : 'gnu'}`
   )
 
   module.exports = Object.assign(binding.cure, {

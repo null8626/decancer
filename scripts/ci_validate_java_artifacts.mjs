@@ -8,10 +8,7 @@ import { join } from 'node:path'
 const artifacts = await readdir(join(ROOT_DIR, 'java-artifacts'))
 
 for (const artifact of artifacts) {
-  EXPECTED_JAVA_TARGETS.splice(
-    EXPECTED_JAVA_TARGETS.indexOf(artifact.slice(5)),
-    1
-  )
+  EXPECTED_JAVA_TARGETS.splice(EXPECTED_JAVA_TARGETS.indexOf(artifact.slice(5)), 1)
 }
 
 if (EXPECTED_JAVA_TARGETS.length !== 0) {

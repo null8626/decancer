@@ -7,9 +7,7 @@ const SETUP_OUTPUTS = process.env.DECANCER_SETUP_OUTPUTS
   : null
 
 export function isAffected(value) {
-  return SETUP_OUTPUTS !== null
-    ? SETUP_OUTPUTS[`${value}_affected`] === 'true'
-    : true
+  return SETUP_OUTPUTS !== null ? SETUP_OUTPUTS[`${value}_affected`] === 'true' : true
 }
 
 export async function request(url) {
@@ -97,9 +95,7 @@ export function mergeArray(arr, recurse = true) {
     mergedSections.push(section)
   }
 
-  return recurse
-    ? mergeArray(mergedSections, false)
-    : mergedSections.reduce((a, b) => a + b, '')
+  return recurse ? mergeArray(mergedSections, false) : mergedSections.reduce((a, b) => a + b, '')
 }
 
 export function removeFromSet(array, set) {
@@ -130,15 +126,11 @@ export function binarySearchExists(arr, val) {
 }
 
 export function snakeToCamel(text) {
-  return text
-    .toLowerCase()
-    .replace(/_./g, x => x.slice(1).replace(/^_/, '').toUpperCase())
+  return text.toLowerCase().replace(/_./g, x => x.slice(1).replace(/^_/, '').toUpperCase())
 }
 
 export function snakeToPascal(text) {
-  return text
-    .toLowerCase()
-    .replace(/(\b|_)./g, x => x.replace(/^_/, '').toUpperCase())
+  return text.toLowerCase().replace(/(\b|_)./g, x => x.replace(/^_/, '').toUpperCase())
 }
 
 export class SortedSet {

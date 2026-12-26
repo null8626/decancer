@@ -1,44 +1,44 @@
 {
   "name": "@vierofernando/decancer-linux-x64-gnu",
   "version": "4.1.0",
+  "description": "A library that detects and filters common unicode confusables/homoglyphs. (Binary port for linux-x64-gnu)",
+  "keywords": [
+    "confusables",
+    "homoglyphs",
+    "moderation",
+    "sanitizer",
+    "security",
+    "string",
+    "unicode"
+  ],
+  "homepage": "https://github.com/null8626/decancer#readme",
+  "bugs": {
+    "url": "https://github.com/null8626/decancer/issues"
+  },
+  "license": "MIT",
+  "author": "null8626",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/null8626/decancer"
+  },
+  "funding": [
+    "https://github.com/sponsors/null8626",
+    "https://ko-fi.com/null8626"
+  ],
+  "files": [
+    "decancer.linux-x64-gnu.node"
+  ],
   "os": [
     "linux"
   ],
   "cpu": [
     "x64"
   ],
-  "main": "decancer.linux-x64-gnu.node",
-  "files": [
-    "decancer.linux-x64-gnu.node"
-  ],
-  "license": "MIT",
-  "engines": {
-    "node": ">= 10"
-  },
   "libc": [
     "glibc"
   ],
-  "author": "null8626",
-  "homepage": "https://github.com/null8626/decancer#readme",
-  "description": "A library that detects and filters common unicode confusables/homoglyphs. (Binary port for linux-x64-gnu)",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/null8626/decancer"
-  },
-  "bugs": {
-    "url": "https://github.com/null8626/decancer/issues"
-  },
-  "keywords": [
-    "security",
-    "unicode",
-    "homoglyphs",
-    "string",
-    "moderation",
-    "sanitizer",
-    "confusables"
-  ],
-  "funding": [
-    "https://github.com/sponsors/null8626",
-    "https://ko-fi.com/null8626"
-  ]
+  "main": "decancer.linux-x64-gnu.node",
+  "engines": {
+    "node": ">= 10"
+  }
 }

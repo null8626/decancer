@@ -1,11 +1,6 @@
 /* eslint-disable */
 
-import {
-  BINDINGS_DIR,
-  CORE_DIR,
-  JRELEASER_VERSION,
-  ROOT_DIR
-} from './constants.mjs'
+import { BINDINGS_DIR, CORE_DIR, JRELEASER_VERSION, ROOT_DIR } from './constants.mjs'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import process from 'node:process'
 import { join } from 'node:path'
@@ -45,8 +40,7 @@ function updateGradleFunc(x) {
     .replace('{JRELEASER_VERSION}', JRELEASER_VERSION)
 }
 
-const updateTomlFunc = x =>
-  x.replace(/version = "\d+\.\d+\.\d+"/, `version = "${process.argv[2]}"`)
+const updateTomlFunc = x => x.replace(/version = "\d+\.\d+\.\d+"/, `version = "${process.argv[2]}"`)
 const directUpdateFunc = x => x.replace(/\d\.\d\.\d/g, process.argv[2])
 
 const updateDocStringVersionFunc = x =>
@@ -92,18 +86,14 @@ void (await Promise.all([
   new Promise(resolve => {
     readdir(join(NODE_DIR, 'npm')).then(files => {
       Promise.all(
-        files.map(file =>
-          update(join(NODE_DIR, 'npm', file, 'package.json'), updateJsonFunc)
-        )
+        files.map(file => update(join(NODE_DIR, 'npm', file, 'package.json'), updateJsonFunc))
       ).then(resolve)
     })
   }),
   new Promise(resolve => {
     readdir(JAVA_SOURCES_DIR).then(files => {
       Promise.all(
-        files.map(file =>
-          update(join(JAVA_SOURCES_DIR, file), updateDocStringVersionFunc)
-        )
+        files.map(file => update(join(JAVA_SOURCES_DIR, file), updateDocStringVersionFunc))
       ).then(resolve)
     })
   })

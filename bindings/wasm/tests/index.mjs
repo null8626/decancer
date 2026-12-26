@@ -9,9 +9,7 @@ import puppeteer from 'puppeteer'
 import { join } from 'node:path'
 
 const CURRENT_DIR = join(BINDINGS_DIR, 'wasm', 'tests')
-const RETAIN_DATA = JSON.parse(
-  readFileSync(join(CURRENT_DIR, 'retain_data.json'))
-)
+const RETAIN_DATA = JSON.parse(readFileSync(join(CURRENT_DIR, 'retain_data.json')))
 
 function error(message) {
   process.exitCode = 1
@@ -40,9 +38,7 @@ server.on('message', async message => {
           error(`- [client] failed to launch brower after ${tries} tries.`)
 
           if (tries === 5) {
-            error(
-              `- [client] aborting browser launching process due to error:\n${err.stack}`
-            )
+            error(`- [client] aborting browser launching process due to error:\n${err.stack}`)
 
             return server.postMessage(null)
           }
@@ -52,9 +48,7 @@ server.on('message', async message => {
       console.log('- [client] launching browser page...')
       const page = await browser.newPage()
 
-      page.on('console', msg =>
-        console.log(`- [client] console: ${msg.text()}`)
-      )
+      page.on('console', msg => console.log(`- [client] console: ${msg.text()}`))
       page.on('pageerror', err =>
         error(`- [client] error while testing wasm binding:\n${err.stack}`)
       )
@@ -91,11 +85,7 @@ server.on('message', async message => {
 
           test(expected, functionName, ...args) {
             if (this.#err === null) {
-              this.#assert(
-                this.#object[functionName](...args),
-                expected,
-                functionName
-              )
+              this.#assert(this.#object[functionName](...args), expected, functionName)
             }
 
             return this
@@ -104,36 +94,16 @@ server.on('message', async message => {
           testModifications() {
             if (this.#err === null) {
               this.#object.replace('text', 'other')
-              this.#assert(
-                this.#object.toString(),
-                'very funny other',
-                true,
-                'replace'
-              )
+              this.#assert(this.#object.toString(), 'very funny other', true, 'replace')
 
               this.#object.replaceMultiple(['very ', ' funny'], 'asdf')
-              this.#assert(
-                this.#object.toString(),
-                'asdf other',
-                true,
-                'replaceMultiple'
-              )
+              this.#assert(this.#object.toString(), 'asdf other', true, 'replaceMultiple')
 
               this.#object.censor('asdf', '*')
-              this.#assert(
-                this.#object.toString(),
-                '**** other',
-                true,
-                'censor'
-              )
+              this.#assert(this.#object.toString(), '**** other', true, 'censor')
 
               this.#object.censorMultiple(['**** ', ' other'], '*')
-              this.#assert(
-                this.#object.toString(),
-                '**********',
-                true,
-                'censorMultiple'
-              )
+              this.#assert(this.#object.toString(), '**********', true, 'censorMultiple')
             }
 
             return this
@@ -146,11 +116,7 @@ server.on('message', async message => {
               this.#assert(match.length, 1, 'find:match.length')
               this.#assert(match[0].start, 5, 'find:match[0].start')
               this.#assert(match[0].end, 10, 'find:match[0].end')
-              this.#assert(
-                match[0].toString(),
-                'funny',
-                'find:match[0].toString()'
-              )
+              this.#assert(match[0].toString(), 'funny', 'find:match[0].toString()')
 
               const matches = this.#object.findMultiple(['very ', ' funny'])
 
@@ -180,21 +146,9 @@ server.on('message', async message => {
               ) {
                 const suggestion = suggestions[i]
 
-                this.#assert(
-                  suggestion.oldIndex,
-                  oldIndex,
-                  `suggestions[${i}]:oldIndex`
-                )
-                this.#assert(
-                  suggestion.newIndex,
-                  i,
-                  `suggestions[${i}]:newIndex`
-                )
-                this.#assert(
-                  suggestion.translation,
-                  cured[i],
-                  `suggestions[${i}]:translation`
-                )
+                this.#assert(suggestion.oldIndex, oldIndex, `suggestions[${i}]:oldIndex`)
+                this.#assert(suggestion.newIndex, i, `suggestions[${i}]:newIndex`)
+                this.#assert(suggestion.translation, cured[i], `suggestions[${i}]:translation`)
               }
             }
 
@@ -238,39 +192,23 @@ server.on('message', async message => {
                 disableLeetspeak: true
               })
 
-              this.#assert(
-                cured.equals('hello'),
-                false,
-                'disableLeetspeak:option'
-              )
+              this.#assert(cured.equals('hello'), false, 'disableLeetspeak:option')
 
               cured.disableLeetspeak(false)
               cured.disableAlphabeticalLeetspeak(true)
 
-              this.#assert(
-                cured.equals('helI_o'),
-                true,
-                'disableAlphabeticalLeetspeak:method'
-              )
+              this.#assert(cured.equals('helI_o'), true, 'disableAlphabeticalLeetspeak:method')
 
               cured = decancer('|-|3|_I_0', {
                 disableAlphabeticalLeetspeak: true
               })
 
-              this.#assert(
-                cured.equals('helI_o'),
-                true,
-                'disableAlphabeticalLeetspeak:option'
-              )
+              this.#assert(cured.equals('helI_o'), true, 'disableAlphabeticalLeetspeak:option')
 
               cured.disableLeetspeak(true)
               cured.disableAlphabeticalLeetspeak(false)
 
-              this.#assert(
-                cured.equals('hello'),
-                false,
-                'disableLeetspeak:method'
-              )
+              this.#assert(cured.equals('hello'), false, 'disableLeetspeak:method')
             }
 
             return this
@@ -306,11 +244,7 @@ server.on('message', async message => {
 
       if (err !== null) {
         if (typeof err === 'string') {
-          error(
-            `- [client] error while testing wasm binding:\n${decodeURIComponent(
-              err
-            )}`
-          )
+          error(`- [client] error while testing wasm binding:\n${decodeURIComponent(err)}`)
         } else {
           error(
             `- [client] assertion error while calling ${err.functionName}: expected '${err.expected}', got '${err.received}'`

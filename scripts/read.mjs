@@ -1,10 +1,6 @@
 /* eslint-disable */
 
-import {
-  CODEPOINT_MASK,
-  CORE_DIR,
-  STRING_TRANSLATION_MASK
-} from './constants.mjs'
+import { CODEPOINT_MASK, CORE_DIR, STRING_TRANSLATION_MASK } from './constants.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import process from 'node:process'
 import { join } from 'node:path'
@@ -63,8 +59,7 @@ do {
 } while (offset < offsetEnd)
 
 function getTranslation(integer, secondByte) {
-  const offset =
-    binary.readUint16LE(4) + ((((integer >> 20) & 0x07) << 8) | secondByte)
+  const offset = binary.readUint16LE(4) + ((((integer >> 20) & 0x07) << 8) | secondByte)
 
   return binary.subarray(offset, offset + ((integer >> 23) & 0x1f)).toString()
 }

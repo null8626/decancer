@@ -16,9 +16,7 @@ class TestContext {
   }
 
   test(functionName, expected, ...args) {
-    it(functionName, () =>
-      strictEqual(this.#inner[functionName](...args), expected)
-    )
+    it(functionName, () => strictEqual(this.#inner[functionName](...args), expected))
 
     return this
   }

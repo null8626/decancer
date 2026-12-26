@@ -14,7 +14,7 @@ try {
   XMLParser = (await import('fast-xml-parser')).XMLParser
 } catch {
   try {
-    execSync('npm init -y && npm i fast-xml-parser --save')
+    execSync('pnpm init -y && pnpm i fast-xml-parser --save')
   } catch (err) {
     console.error(
       `error: Unable to install fast-xml-parser: ${err.stderr?.toString() ?? err.stack ?? err}`
@@ -27,8 +27,7 @@ try {
 }
 
 function renderAPIHTML(parts) {
-  let rendered =
-    '<div id="apis"><div id="api-not-found">No such query exists :(</div>'
+  let rendered = '<div id="apis"><div id="api-not-found">No such query exists :(</div>'
 
   for (const [name, members] of Object.entries(parts)) {
     rendered += `<div id="apitype">${name}</div><div id="apilist">`
@@ -48,9 +47,7 @@ try {
     cwd: CURRENT_DIR
   })
 } catch (err) {
-  console.error(
-    `error: Unable to run doxygen: ${err.stderr?.toString() ?? err.stack ?? err}`
-  )
+  console.error(`error: Unable to run doxygen: ${err.stderr?.toString() ?? err.stack ?? err}`)
 
   process.exit(1)
 }
@@ -59,9 +56,7 @@ const parser = new XMLParser({
   ignoreAttributes: false
 })
 
-const index = parser.parse(
-  readFileSync(join(CURRENT_DIR, 'xml', 'index.xml')).toString()
-)
+const index = parser.parse(readFileSync(join(CURRENT_DIR, 'xml', 'index.xml')).toString())
 
 const typeDefinitions = []
 const macros = []
@@ -77,10 +72,7 @@ for (const compound of index.doxygenindex.compound) {
     for (const member of compound.member) {
       const data = {
         name: member.name,
-        href: member['@_refid'].replace(
-          /_1([a-f0-9]+)$/,
-          (_, x) => `.html#${x}`
-        )
+        href: member['@_refid'].replace(/_1([a-f0-9]+)$/, (_, x) => `.html#${x}`)
       }
 
       switch (member['@_kind']) {
@@ -110,16 +102,11 @@ const renderedAPIHTML = renderAPIHTML({
   Macros: macros
 })
 
-for (const htmlFile of readdirSync(HTML_DIR).filter(file =>
-  file.endsWith('.html')
-)) {
+for (const htmlFile of readdirSync(HTML_DIR).filter(file => file.endsWith('.html'))) {
   const htmlFilePath = join(HTML_DIR, htmlFile)
   const htmlFileContents = readFileSync(htmlFilePath).toString()
 
   try {
-    writeFileSync(
-      htmlFilePath,
-      htmlFileContents.replace('$apis', renderedAPIHTML)
-    )
+    writeFileSync(htmlFilePath, htmlFileContents.replace('$apis', renderedAPIHTML))
   } catch {}
 }

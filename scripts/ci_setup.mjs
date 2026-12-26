@@ -46,34 +46,24 @@ if (process.env.DISPATCH_INPUT.length) {
     publish_node: isRelease,
     publish_java: isRelease,
     core_affected: files.some(
-      ({ filename }) =>
-        filename.startsWith('core/src/') ||
-        filename === 'core/bin/codepoints.bin'
+      ({ filename }) => filename.startsWith('core/src/') || filename === 'core/bin/codepoints.bin'
     ),
     node_affected: files.some(
       ({ filename }) =>
-        filename.startsWith('bindings/node/src') ||
-        filename === 'bindings/node/test.cjs'
+        filename.startsWith('bindings/node/src') || filename === 'bindings/node/test.cjs'
     ),
-    wasm_affected: files.some(({ filename }) =>
-      filename.startsWith('bindings/wasm/')
-    ),
-    java_affected: files.some(({ filename }) =>
-      filename.startsWith('bindings/java/src')
-    ),
+    wasm_affected: files.some(({ filename }) => filename.startsWith('bindings/wasm/')),
+    java_affected: files.some(({ filename }) => filename.startsWith('bindings/java/src')),
     native_affected: files.some(
       ({ filename }) =>
-        filename.startsWith('bindings/native/src') ||
-        filename === 'bindings/native/decancer.h'
+        filename.startsWith('bindings/native/src') || filename === 'bindings/native/decancer.h'
     ),
     native_docs_affected: files.some(
       ({ filename }) =>
-        filename.startsWith('bindings/native/docs') ||
-        filename === 'bindings/native/decancer.h'
+        filename.startsWith('bindings/native/docs') || filename === 'bindings/native/decancer.h'
     ),
     go_affected: files.some(
-      ({ filename }) =>
-        filename.startsWith('bindings/go') && filename.endsWith('.go')
+      ({ filename }) => filename.startsWith('bindings/go') && filename.endsWith('.go')
     )
   }
 }

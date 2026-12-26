@@ -73,6 +73,7 @@ Prerequisites:
 
 - [clang-format v18 or later](https://clang.llvm.org)
 - [Rust v1.87 or later](https://www.rust-lang.org)
+- [PNPM](https://pnpm.io)
 
 ```console
 node scripts/pretty.mjs

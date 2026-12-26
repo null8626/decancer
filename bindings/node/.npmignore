@@ -4,6 +4,8 @@
 Cargo.lock
 Cargo.toml
 npm
+pnpm-lock.yaml
+pnpm-workspace.yaml
 retain_data.json
 rustfmt.toml
 target

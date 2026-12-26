@@ -25,9 +25,7 @@ if (!existsSync(CACHE_FILE)) {
 }
 
 const TURKISH_TEST_STRING = TURKISH_CHARACTERS.join('')
-const TURKISH_TEST_STRING_BUFFER = [
-  ...Buffer.from(TURKISH_TEST_STRING, 'utf-8')
-]
+const TURKISH_TEST_STRING_BUFFER = [...Buffer.from(TURKISH_TEST_STRING, 'utf-8')]
 
 const binary = readFileSync(join(CORE_DIR, 'bin', 'codepoints.bin'))
 const { blocks } = deserialize(readFileSync(CACHE_FILE))
@@ -178,11 +176,5 @@ nativeHeaderCode += `\n#endif`
 
 writeFileSync(join(CORE_DIR, 'src', 'retain_tests.rs'), coreTestCode)
 writeFileSync(join(BINDINGS_DIR, 'go', 'decancer_retain_test.go'), goTestCode)
-writeFileSync(
-  join(BINDINGS_DIR, 'native', 'tests', 'retain_data.h'),
-  nativeHeaderCode
-)
-writeFileSync(
-  join(BINDINGS_DIR, 'node', 'retain_data.json'),
-  JSON.stringify(jsonData, null, 2)
-)
+writeFileSync(join(BINDINGS_DIR, 'native', 'tests', 'retain_data.h'), nativeHeaderCode)
+writeFileSync(join(BINDINGS_DIR, 'node', 'retain_data.json'), JSON.stringify(jsonData, null, 2))

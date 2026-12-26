@@ -3,10 +3,7 @@
 
 /* eslint-disable */
 
-import {
-  BINDINGS_DIR,
-  SPDX_LICENSE_COMMENTS
-} from '../../../scripts/constants.mjs'
+import { BINDINGS_DIR, SPDX_LICENSE_COMMENTS } from '../../../scripts/constants.mjs'
 import { readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 import { rm } from 'node:fs/promises'
@@ -70,9 +67,7 @@ for (const line of readFileSync(join(NATIVE_DIR, 'decancer.h'))
     default: {
       try {
         const functionName = line.match(/(decancer_\w+)\(/)[1]
-        const exampleCode = example
-          .join('\n')
-          .replace('int main(', `int ${functionName}_test(`)
+        const exampleCode = example.join('\n').replace('int main(', `int ${functionName}_test(`)
         functions.push(functionName)
 
         writeFileSync(join(CURRENT_DIR, `${functionName}_test.c`), exampleCode)

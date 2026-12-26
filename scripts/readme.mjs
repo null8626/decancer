@@ -47,25 +47,18 @@ async function preprocess(readmePath, inputDefinitions) {
           currentDefinition = instruction.replace(/^begin\s*/, '')
         }
       }
-    } else if (
-      currentDefinition === null ||
-      inputDefinitions.includes(currentDefinition)
-    ) {
+    } else if (currentDefinition === null || inputDefinitions.includes(currentDefinition)) {
       preprocessedLines.push(line)
     }
   }
 
   await writeFile(
     readmePath,
-    MODIFIED_README_WARNING +
-      preprocessedLines.join('\n').replaceAll(/\n{3,}/g, '\n')
+    MODIFIED_README_WARNING + preprocessedLines.join('\n').replaceAll(/\n{3,}/g, '\n')
   )
 }
 
-const rootReadmeLines = readFileSync(join(ROOT_DIR, 'README.md'))
-  .toString()
-  .trim()
-  .split(/\r?\n/g)
+const rootReadmeLines = readFileSync(join(ROOT_DIR, 'README.md')).toString().trim().split(/\r?\n/g)
 
 if (!existsSync(CACHE_FILE)) {
   execSync(`node "${join(ROOT_DIR, 'scripts', 'update_unicode.mjs')}"`, {
@@ -94,8 +87,7 @@ for (const codepoint of [...codepoints]) {
   codepoints.add(String.fromCodePoint(codepoint).toUpperCase().codePointAt())
 }
 
-const codepointsCount =
-  codepoints.size + alreadyHandledCount + NONE_CODEPOINTS_COUNT
+const codepointsCount = codepoints.size + alreadyHandledCount + NONE_CODEPOINTS_COUNT
 
 const readmeContents = await readFile(join(ROOT_DIR, 'README.md'))
 
@@ -106,10 +98,9 @@ await writeFile(
     .trim()
     .replace(
       /\*\*[\d,.]+ \(\d+[.,]\d{2}%\) different unicode codepoints\*\*/,
-      `**${codepointsCount.toLocaleString('en-US')} (${(
-        (codepointsCount / 0x10ffff) *
-        100
-      ).toFixed(2)}%) different unicode codepoints**`
+      `**${codepointsCount.toLocaleString('en-US')} (${((codepointsCount / 0x10ffff) * 100).toFixed(
+        2
+      )}%) different unicode codepoints**`
     )
 )
 

@@ -8,12 +8,7 @@ import { join } from 'node:path'
 const TARGET = process.argv[2]
 const IS_JAVA = process.argv.slice(3).some(argv => argv === '--java')
 
-const TARGET_DIR = join(
-  BINDINGS_DIR,
-  IS_JAVA ? 'java' : 'native',
-  TARGET,
-  'release'
-)
+const TARGET_DIR = join(BINDINGS_DIR, IS_JAVA ? 'java' : 'native', TARGET, 'release')
 
 const artifacts = await readdir(TARGET_DIR)
 const promises = []
@@ -22,22 +17,10 @@ for (const artifact of artifacts) {
   try {
     const ext = artifact.match(/\.\w+$/)[0].slice(1)
 
-    if (
-      (!IS_JAVA && ext === 'lib') ||
-      ext === 'dll' ||
-      ext === 'so' ||
-      ext === 'dylib'
-    ) {
-      const outputArtifact = IS_JAVA
-        ? artifact.replace('decancer', `decancer-${TARGET}`)
-        : artifact
+    if ((!IS_JAVA && ext === 'lib') || ext === 'dll' || ext === 'so' || ext === 'dylib') {
+      const outputArtifact = IS_JAVA ? artifact.replace('decancer', `decancer-${TARGET}`) : artifact
 
-      promises.push(
-        rename(
-          join(TARGET_DIR, artifact),
-          join(ROOT_DIR, 'artifacts', outputArtifact)
-        )
-      )
+      promises.push(rename(join(TARGET_DIR, artifact), join(ROOT_DIR, 'artifacts', outputArtifact)))
     }
   } catch {
     continue

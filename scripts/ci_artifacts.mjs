@@ -17,10 +17,7 @@ const NODE_ARTIFACTS_DIR = join(BINDINGS_DIR, 'node', 'artifacts')
 
 const execute = promisify(exec)
 
-const [artifacts] = await Promise.all([
-  readdir(ARTIFACTS_DIR),
-  mkdir(NODE_ARTIFACTS_DIR)
-])
+const [artifacts] = await Promise.all([readdir(ARTIFACTS_DIR), mkdir(NODE_ARTIFACTS_DIR)])
 
 void (await Promise.all(
   artifacts.map(async artifact => {
@@ -34,21 +31,12 @@ void (await Promise.all(
         stdio: 'inherit'
       })
     } else if (artifact.startsWith('node-')) {
-      EXPECTED_NODE_TARGETS.splice(
-        EXPECTED_NODE_TARGETS.indexOf(artifact.slice(5)),
-        1
-      )
+      EXPECTED_NODE_TARGETS.splice(EXPECTED_NODE_TARGETS.indexOf(artifact.slice(5)), 1)
 
-      const artifactsDir = join(
-        NODE_ARTIFACTS_DIR,
-        artifact.replace(/^node-/, 'bindings-')
-      )
+      const artifactsDir = join(NODE_ARTIFACTS_DIR, artifact.replace(/^node-/, 'bindings-'))
       const originDir = join(ARTIFACTS_DIR, artifact)
 
-      const [[nodeBinary]] = await Promise.all([
-        readdir(originDir),
-        mkdir(artifactsDir)
-      ])
+      const [[nodeBinary]] = await Promise.all([readdir(originDir), mkdir(artifactsDir)])
 
       await rename(join(originDir, nodeBinary), join(artifactsDir, nodeBinary))
     }

@@ -2,38 +2,39 @@
   "name": "decancer",
   "version": "4.1.0",
   "description": "A library that detects and filters common unicode confusables/homoglyphs.",
-  "author": "null8626",
   "keywords": [
-    "security",
-    "unicode",
+    "confusables",
     "homoglyphs",
-    "string",
     "moderation",
     "sanitizer",
-    "confusables"
+    "security",
+    "string",
+    "unicode"
   ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/null8626/decancer"
-  },
   "homepage": "https://github.com/null8626/decancer#readme",
   "bugs": {
     "url": "https://github.com/null8626/decancer/issues"
   },
   "license": "MIT",
+  "author": "null8626",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/null8626/decancer"
+  },
+  "funding": [
+    "https://github.com/sponsors/null8626",
+    "https://ko-fi.com/null8626"
+  ],
   "main": "src/lib.js",
   "typings": "typings.d.ts",
-  "devDependencies": {
-    "@napi-rs/cli": "3.13.x"
-  },
-  "engines": {
-    "node": ">= 10"
-  },
   "scripts": {
     "artifacts": "napi artifacts",
     "build": "napi build --no-dts-header --platform --release",
     "prepublishOnly": "napi prepublish -t npm --no-gh-release",
     "test": "node test.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "3.13.x"
   },
   "napi": {
     "binaryName": "decancer",
@@ -54,8 +55,7 @@
       "x86_64-unknown-freebsd"
     ]
   },
-  "funding": [
-    "https://github.com/sponsors/null8626",
-    "https://ko-fi.com/null8626"
-  ]
+  "engines": {
+    "node": ">= 10"
+  }
 }

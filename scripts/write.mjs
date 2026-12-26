@@ -32,9 +32,7 @@ if (!existsSync(CACHE_FILE)) {
   })
 }
 
-const { blocks, diacritics, expected, emojis } = deserialize(
-  readFileSync(CACHE_FILE)
-)
+const { blocks, diacritics, expected, emojis } = deserialize(readFileSync(CACHE_FILE))
 
 if (typeof process.argv[2] !== 'string') {
   console.error('error: Missing JSON file path')
@@ -42,9 +40,7 @@ if (typeof process.argv[2] !== 'string') {
 }
 
 function getAttributes(codepoint) {
-  const { name } = blocks.find(({ start, end }) =>
-    containsInclusive(codepoint, start, end)
-  )
+  const { name } = blocks.find(({ start, end }) => containsInclusive(codepoint, start, end))
 
   const retainableScript = RETAINABLE_SCRIPTS.find(([n, data]) =>
     typeof data === 'number' ? name.includes(n) : data.check(name)
@@ -61,9 +57,8 @@ function getAttributes(codepoint) {
   return (
     (retainableScriptShift << 2) |
     (Number(
-      TURKISH_CHARACTERS.includes(
-        String.fromCodePoint(codepoint).toLowerCase()
-      ) || codepoint === 0x130
+      TURKISH_CHARACTERS.includes(String.fromCodePoint(codepoint).toLowerCase()) ||
+        codepoint === 0x130
     ) <<
       1) |
     Number(binarySearchExists(diacritics, codepoint))
@@ -72,10 +67,7 @@ function getAttributes(codepoint) {
 
 const { codepoints, similar } = JSON.parse(readFileSync(process.argv[2]))
 
-assert(
-  Array.isArray(codepoints) && codepoints.length > 0,
-  'codepoints must be an array'
-)
+assert(Array.isArray(codepoints) && codepoints.length > 0, 'codepoints must be an array')
 assert(
   Array.isArray(similar) &&
     similar.length > 0 &&
@@ -83,18 +75,13 @@ assert(
       x =>
         Array.isArray(x) &&
         x.length >= 2 &&
-        x.every(
-          y =>
-            typeof y === 'string' && y.length === 1 && y.codePointAt() <= 0x7f
-        )
+        x.every(y => typeof y === 'string' && y.length === 1 && y.codePointAt() <= 0x7f)
     ),
   'similar must be an array of an array of ASCII strings'
 )
 
 console.log(
-  `- checking, expanding, and sorting ${codepoints.length.toLocaleString(
-    'en-US'
-  )} codepoints...`
+  `- checking, expanding, and sorting ${codepoints.length.toLocaleString('en-US')} codepoints...`
 )
 
 let expanded = []
@@ -121,13 +108,10 @@ for (const conf of codepoints) {
   if (conf.translation.length === 0) {
     conf.translation = '\0'
   } else if (!binarySearchExists(expected, conf.codepoint)) {
-    console.warn(
-      `- [warn] this codepoint is not allowed and therefore ignored: ${conf.codepoint}`
-    )
+    console.warn(`- [warn] this codepoint is not allowed and therefore ignored: ${conf.codepoint}`)
     continue
   } else if (
-    expanded.find(([codepoint]) => codepoint === conf.codepoint)?.[1] ===
-    conf.translation
+    expanded.find(([codepoint]) => codepoint === conf.codepoint)?.[1] === conf.translation
   ) {
     console.warn(`- [warn] this duplicate is ignored: ${conf.codepoint}`)
     continue
@@ -168,9 +152,7 @@ while (i < expanded.length) {
   const [codepoint, translation] = expanded[i]
 
   if (isCaseSensitive(codepoint)) {
-    const lowercasedCodepoint = String.fromCodePoint(codepoint)
-      .toLowerCase()
-      .codePointAt()
+    const lowercasedCodepoint = String.fromCodePoint(codepoint).toLowerCase().codePointAt()
 
     if (
       expanded.find(
@@ -189,12 +171,9 @@ assert(
   caseSensitiveCollisions.length === 0,
   `discovered ${caseSensitiveCollisions.length.toLocaleString(
     'en-US'
-  )} case-sensitive collisions. at codepoints: ${inspect(
-    caseSensitiveCollisions,
-    {
-      maxArrayLength: Infinity
-    }
-  )}`
+  )} case-sensitive collisions. at codepoints: ${inspect(caseSensitiveCollisions, {
+    maxArrayLength: Infinity
+  })}`
 )
 
 expanded = expanded.sort((a, b) => a.codepoint - b.codepoint)
@@ -228,10 +207,8 @@ for (i = 0; i < expanded.length; i++) {
         continue
       } else if (
         (previous.syncedTranslation &&
-          previousTranslationCharCode + previous.rangeSize + 1 ===
-            currentTranslationCharCode) ||
-        (!previous.syncedTranslation &&
-          previousTranslationCharCode === currentTranslationCharCode)
+          previousTranslationCharCode + previous.rangeSize + 1 === currentTranslationCharCode) ||
+        (!previous.syncedTranslation && previousTranslationCharCode === currentTranslationCharCode)
       ) {
         previous.rangeSize++
         continue
@@ -260,20 +237,14 @@ console.log(
 
 const similarBytes = Buffer.from(
   similar.reduce(
-    (a, b) => [
-      ...a,
-      ...b.slice(0, -1).map(x => x.charCodeAt()),
-      b.at(-1).charCodeAt() | 0x80
-    ],
+    (a, b) => [...a, ...b.slice(0, -1).map(x => x.charCodeAt()), b.at(-1).charCodeAt() | 0x80],
     []
   )
 )
 
 const strings = mergeArray([
   ...new Set(
-    grandTotal
-      .map(({ translation }) => translation)
-      .filter(translation => translation.length !== 1)
+    grandTotal.map(({ translation }) => translation).filter(translation => translation.length !== 1)
   )
 ])
 
@@ -296,8 +267,7 @@ for (const {
     const offset = strings.indexOf(translation)
 
     firstBytes |= BigInt(
-      STRING_TRANSLATION_MASK |
-        (((translation.length << 3) | (offset >> 8)) << 20)
+      STRING_TRANSLATION_MASK | (((translation.length << 3) | (offset >> 8)) << 20)
     )
     middleByte = offset & 0xff
   } else {
@@ -318,17 +288,11 @@ for (const {
   }
 }
 
-assert(
-  strings.length <= 0x7ff,
-  `strings size must not exceed ${0x7ff}. (got ${strings.length})`
-)
+assert(strings.length <= 0x7ff, `strings size must not exceed ${0x7ff}. (got ${strings.length})`)
 
 const headers = Buffer.alloc(6)
 headers.writeUint16LE(headers.byteLength + codepointsBuffers.length * 6)
-headers.writeUint16LE(
-  headers.readUint16LE() + caseSensitiveCodepointsBuffers.length * 6,
-  2
-)
+headers.writeUint16LE(headers.readUint16LE() + caseSensitiveCodepointsBuffers.length * 6, 2)
 headers.writeUint16LE(headers.readUint16LE(2) + similarBytes.length, 4)
 
 writeFileSync(

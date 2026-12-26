@@ -95,8 +95,7 @@ export const GITHUB_PAGES_IGNORE = [
   ['.git']
 ]
 
-export const MODIFIED_RETAIN_TESTS_WARNING =
-  '// WARNING: This file is computer generated.'
+export const MODIFIED_RETAIN_TESTS_WARNING = '// WARNING: This file is computer generated.'
 export const MODIFIED_README_WARNING =
   '<!-- WARNING: This file is computer generated.\n     please modify the README.md file in the root directory instead. -->\n\n'
 export const SPDX_LICENSE_COMMENTS = `// SPDX-License-Identifier: MIT

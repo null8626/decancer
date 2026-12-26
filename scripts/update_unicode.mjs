@@ -1,11 +1,6 @@
 /* eslint-disable */
 
-import {
-  BIDI_CLASSES,
-  BLACKLISTED_CODEPOINTS,
-  CORE_DIR,
-  ROOT_DIR
-} from './constants.mjs'
+import { BIDI_CLASSES, BLACKLISTED_CODEPOINTS, CORE_DIR, ROOT_DIR } from './constants.mjs'
 import { containsInclusive, request, strongAssert, SortedSet } from './util.mjs'
 import { writeFile } from 'node:fs/promises'
 import { exec } from 'node:child_process'
@@ -53,20 +48,20 @@ function validCodepoint(codepoint) {
 }
 
 function install(packageName) {
-  return execute(`npm i ${packageName}`, {
-    stdio: 'inherit'
+  return execute(`pnpm i ${packageName}`, {
+    stdio: 'inherit',
+    cwd: ROOT_DIR
   })
 }
 
 console.log('- installing dependencies...')
 
-await Promise.all([install('cheerio'), install('twemoji-parser')])
+await install('cheerio')
+await install('twemoji-parser')
 
 const bidiExpanded = new SortedSet(x => x[0])
 
-console.log(
-  '- importing dependencies and fetching unicode data from Unicode...'
-)
+console.log('- importing dependencies and fetching unicode data from Unicode...')
 
 const [unicodeResponse, cheerio, twemojiParser] = await Promise.all([
   request('https://unicode.org/Public/UNIDATA/UnicodeData.txt'),
@@ -102,16 +97,12 @@ for (const data of unicodeIter(unicode)) {
     notHandled = BIDI_CLASSES[bidiIndex] !== 'WS'
 
     if (
-      !BLACKLISTED_CODEPOINTS.some(([start, end]) =>
-        containsInclusive(codepoint, start, end)
-      ) &&
+      !BLACKLISTED_CODEPOINTS.some(([start, end]) => containsInclusive(codepoint, start, end)) &&
       notHandled
     ) {
       if (/LETTER \w* WITH /.test(data[1])) {
         cache.diacritics.push(codepoint)
-      } else if (
-        twemojiParser.parse(String.fromCodePoint(codepoint)).length > 0
-      ) {
+      } else if (twemojiParser.parse(String.fromCodePoint(codepoint)).length > 0) {
         cache.emojis.push(codepoint)
       }
 
@@ -134,9 +125,7 @@ for (const data of unicodeIter(unicode)) {
 
 console.log('- fetching unicode blocks...')
 
-const blocksResponse = await fetch(
-  'https://en.wikipedia.org/wiki/Unicode_block'
-)
+const blocksResponse = await fetch('https://en.wikipedia.org/wiki/Unicode_block')
 const $ = cheerio.load(await blocksResponse.text())
 
 // we do a little scraping
@@ -153,9 +142,7 @@ $('tr').each((i, element) => {
       cache.blocks.push({
         start,
         end,
-        name: tags[2].children
-          .find(y => y.name === 'a')
-          .children[0].data.toLowerCase()
+        name: tags[2].children.find(y => y.name === 'a').children[0].data.toLowerCase()
       })
     } catch {}
   }
@@ -172,9 +159,7 @@ void (await Promise.all([
 
   (async () => {
     const bidiDerived = (
-      await request(
-        'https://www.unicode.org/Public/UNIDATA/extracted/DerivedBidiClass.txt'
-      )
+      await request('https://www.unicode.org/Public/UNIDATA/extracted/DerivedBidiClass.txt')
     )
       .trimEnd()
       .split('\n')
@@ -196,27 +181,20 @@ void (await Promise.all([
     }
 
     console.log(
-      `- added an additional ${(
-        bidiExpanded.array.length - beforeAddition
-      ).toLocaleString(
+      `- added an additional ${(bidiExpanded.array.length - beforeAddition).toLocaleString(
         'en-US'
       )} bidi classes from unicode's derived bidi classes list.`
     )
 
     const beforeMerge = bidiExpanded.array.length
-    console.log(
-      `- merging ${beforeMerge.toLocaleString('en-US')} bidi classes into one...`
-    )
+    console.log(`- merging ${beforeMerge.toLocaleString('en-US')} bidi classes into one...`)
 
     const bidiDictionary = []
 
     for (const [codepoint, bidi] of bidiExpanded.array) {
       const last = bidiDictionary.length - 1
 
-      if (
-        bidiDictionary[last]?.bidi === bidi &&
-        bidiDictionary[last].end === codepoint - 1
-      ) {
+      if (bidiDictionary[last]?.bidi === bidi && bidiDictionary[last].end === codepoint - 1) {
         bidiDictionary[last].end = codepoint
       } else {
         bidiDictionary.push({
@@ -281,9 +259,7 @@ void (await Promise.all([
     )
 
     console.log(
-      `- stored ${(bidiBracketsBuffer.length / 5).toLocaleString(
-        'en-US'
-      )} bidi brackets.`
+      `- stored ${(bidiBracketsBuffer.length / 5).toLocaleString('en-US')} bidi brackets.`
     )
 
     const bidiDictionaryBuffer = Buffer.concat(
@@ -312,11 +288,7 @@ void (await Promise.all([
 
     await writeFile(
       join(CORE_DIR, 'bin', 'bidi.bin'),
-      Buffer.concat([
-        bidiBufferHeader,
-        bidiBracketsBuffer,
-        bidiDictionaryBuffer
-      ])
+      Buffer.concat([bidiBufferHeader, bidiBracketsBuffer, bidiDictionaryBuffer])
     )
 
     console.log('- wrote to bidi.bin.')

@@ -1,29 +1,37 @@
 {
   "name": "decancer",
-  "private": true,
   "version": "4.1.0",
+  "private": true,
   "description": "A library that detects and filters common unicode confusables/homoglyphs.",
-  "author": "null8626",
   "keywords": [
-    "security",
-    "unicode",
+    "confusables",
     "homoglyphs",
-    "string",
     "moderation",
     "sanitizer",
-    "confusables",
+    "security",
+    "string",
+    "unicode",
     "wasm",
     "webassembly"
   ],
   "homepage": "https://github.com/null8626/decancer#readme",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/null8626/decancer"
-  },
   "bugs": {
     "url": "https://github.com/null8626/decancer/issues"
   },
   "license": "MIT",
+  "author": "null8626",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/null8626/decancer"
+  },
+  "funding": [
+    "https://github.com/sponsors/null8626",
+    "https://ko-fi.com/null8626"
+  ],
+  "scripts": {
+    "build": "wasm-pack build --out-name decancer --no-typescript --no-pack --release -t bundler && pnpx vite build",
+    "test": "node tests/index.mjs"
+  },
   "devDependencies": {
     "@fastify/static": "^11.0.0",
     "esbuild": "^0.28.0",
@@ -34,15 +42,12 @@
     "vite": "^8.0.0",
     "vite-plugin-top-level-await": "^1.6.0"
   },
+  "overrides": {
+    "vite-plugin-top-level-await": {
+      "uuid": "^14.0.3"
+    }
+  },
   "engines": {
     "node": ">= 16.3"
-  },
-  "scripts": {
-    "build": "wasm-pack build --out-name decancer --no-typescript --no-pack --release -t bundler && npx vite build",
-    "test": "node tests/index.mjs"
-  },
-  "funding": [
-    "https://github.com/sponsors/null8626",
-    "https://ko-fi.com/null8626"
-  ]
+  }
 }

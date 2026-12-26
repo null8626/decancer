@@ -1,27 +1,28 @@
+**/*.bin binary
+**/*.jar binary
+**/*.wasm binary
+**/*.zip binary
+
+**/*.bat eol=lf
+**/*.h eol=lf
+**/*.md eol=lf
+**/*.rs eol=lf
+**/*.java eol=lf
+**/*.json eol=lf
+**/*.properties eol=lf
+**/*.toml eol=lf
 .github/** eol=lf
 .gitignore eol=lf
 .gitmodules eol=lf
-**/*.bin binary
-**/*.wasm binary
-**/*.jar binary
-**/*.zip binary
-**/*.h eol=lf
-.prettierrc.js linguist-vendored=true eol=lf
+bindings/node/src/lib.js eol=lf
+bindings/java/gradlew eol=lf
+
 **/CMakeLists.txt linguist-vendored=true eol=lf
 **/Doxyfile linguist-vendored=true eol=lf
-**/*.css linguist-vendored=true eol=lf
-**/*.ts linguist-vendored=true eol=lf
-**/*.mjs linguist-vendored=true eol=lf
 **/*.cjs linguist-vendored=true eol=lf
+**/*.css linguist-vendored=true eol=lf
 **/*.html linguist-vendored=true eol=lf
+**/*.mjs linguist-vendored=true eol=lf
 **/*.rc linguist-vendored=true eol=lf
+**/*.ts linguist-vendored=true eol=lf
 bindings/native/docs/** linguist-vendored=true eol=lf
-**/*.java eol=lf
-**/*.rs eol=lf
-bindings/node/src/lib.js eol=lf
-**/*.md eol=lf
-**/*.bat eol=lf
-**/*.toml eol=lf
-**/*.properties eol=lf
-**/*.json eol=lf
-bindings/java/gradlew eol=lf

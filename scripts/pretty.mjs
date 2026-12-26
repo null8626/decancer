@@ -8,14 +8,14 @@ import { join } from 'node:path'
 
 const execute = promisify(exec)
 
-async function prettier() {
-  await execute('npm i -g prettier')
+async function oxfmt() {
+  await execute('pnpm i -g oxfmt')
 
-  await execute(`npx prettier **/*.{css,js,ts,mjs,cjs,json} --write`, {
+  await execute(`pnpx oxfmt **/*.{css,js,ts,mjs,cjs,json}`, {
     cwd: ROOT_DIR
   })
 
-  console.log('- [prettier] completed')
+  console.log('- [oxfmt] completed')
 }
 
 async function cargo(cwd, ty) {
@@ -68,5 +68,5 @@ void (await Promise.all([
   execute('go fmt', {
     cwd: join(BINDINGS_DIR, 'go')
   }),
-  prettier()
+  oxfmt()
 ]))
