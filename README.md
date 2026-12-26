@@ -218,7 +218,7 @@ In your shell:
 ```console
 git clone https://github.com/null8626/decancer.git --branch v4.1.0 --depth 1
 cd decancer/bindings/go
-sudo -E "PATH=$PATH" go generate
+sudo env "PATH=$PATH" go generate
 go install
 ```
 

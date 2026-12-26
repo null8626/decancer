@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "none",
+  "arrowParens": "avoid",
+  "sortPackageJson": true,
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/package-lock.json",
+    "**/target/**",
+    "/*.json",
+    "bindings/wasm/bin/**",
+    "bindings/wasm/pkg/**"
+  ]
+}

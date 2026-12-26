@@ -453,7 +453,7 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
       - name: Run tests
         run: |
-          sudo -E "PATH=$PATH" go generate
+          sudo env "PATH=$PATH" go generate
           go test
         working-directory: bindings/go
   node:
@@ -469,40 +469,40 @@ jobs:
         settings:
           - target: x86_64-apple-darwin
             host: macos-latest
-            build: npm run build -- --target x86_64-apple-darwin
+            build: pnpm run build --target x86_64-apple-darwin
           - target: x86_64-pc-windows-msvc
             host: windows-latest
-            build: npm run build -- --target x86_64-pc-windows-msvc
+            build: pnpm run build --target x86_64-pc-windows-msvc
           - target: i686-pc-windows-msvc
             host: windows-latest
-            build: npm run build -- --target i686-pc-windows-msvc
+            build: pnpm run build --target i686-pc-windows-msvc
           - target: x86_64-unknown-linux-gnu
             host: ubuntu-latest
-            build: npm run build -- --target x86_64-unknown-linux-gnu --use-napi-cross
+            build: pnpm run build --target x86_64-unknown-linux-gnu --use-napi-cross
           - target: x86_64-unknown-linux-musl
             host: ubuntu-latest
-            build: npm run build -- --target x86_64-unknown-linux-musl -x
+            build: pnpm run build --target x86_64-unknown-linux-musl -x
           - target: aarch64-apple-darwin
             host: macos-latest
-            build: npm run build -- --target aarch64-apple-darwin
+            build: pnpm run build --target aarch64-apple-darwin
           - target: aarch64-unknown-linux-gnu
             host: ubuntu-latest
-            build: npm run build -- --target aarch64-unknown-linux-gnu --use-napi-cross
+            build: pnpm run build --target aarch64-unknown-linux-gnu --use-napi-cross
           - target: armv7-unknown-linux-gnueabihf
             host: ubuntu-latest
-            build: npm run build -- --target armv7-unknown-linux-gnueabihf --use-napi-cross
+            build: pnpm run build --target armv7-unknown-linux-gnueabihf --use-napi-cross
           - target: aarch64-linux-android
             host: ubuntu-latest
-            build: npm run build -- --target aarch64-linux-android
+            build: pnpm run build --target aarch64-linux-android
           - target: armv7-linux-androideabi
             host: ubuntu-latest
-            build: npm run build -- --target armv7-linux-androideabi
+            build: pnpm run build --target armv7-linux-androideabi
           - target: aarch64-unknown-linux-musl
             host: ubuntu-latest
-            build: npm run build -- --target aarch64-unknown-linux-musl -x
+            build: pnpm run build --target aarch64-unknown-linux-musl -x
           - target: aarch64-pc-windows-msvc
             host: windows-latest
-            build: npm run build -- --target aarch64-pc-windows-msvc
+            build: pnpm run build --target aarch64-pc-windows-msvc
           - target: freebsd-x64
             host: ubuntu-latest
     steps:
@@ -515,6 +515,11 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: latest
+      - name: Setup PNPM
+        if: matrix.settings.target != 'freebsd-x64'
+        uses: pnpm/action-setup@v6
+        with:
+          version: latest
       - name: Setup Rust
         if: matrix.settings.target != 'freebsd-x64'
         uses: dtolnay/rust-toolchain@stable
@@ -535,7 +540,7 @@ jobs:
           tool: cargo-zigbuild
       - name: Install dependencies
         if: matrix.settings.target != 'freebsd-x64'
-        run: npm i
+        run: pnpm i
         working-directory: bindings/node
       - name: Build
         if: matrix.settings.target != 'freebsd-x64'
@@ -555,12 +560,13 @@ jobs:
           shell: bash
           run: |
             sudo pkg install -y -f curl node libnghttp2 npm cmake
+            curl -fsSL https://get.pnpm.io/install.sh | sh -
             curl https://sh.rustup.rs -sSf --output rustup.sh
             sh rustup.sh -y --profile minimal --default-toolchain stable
             source "$HOME/.cargo/env"
             cd ./bindings/node
-            npm i
-            npm run build
+            pnpm i
+            pnpm run build
             rm -rf node_modules
             rm -rf target
         env:
@@ -594,8 +600,12 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: latest
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v6
+        with:
+          version: latest
       - name: Install dependencies
-        run: npm i
+        run: pnpm i
         working-directory: bindings/node
       - name: Download artifact
         uses: actions/download-artifact@v8
@@ -603,7 +613,7 @@ jobs:
           name: node-x86_64-unknown-linux-gnu
           path: bindings/node
       - name: Test bindings
-        run: npm test
+        run: pnpm test
         working-directory: bindings/node
   wasm:
     name: Build and test WASM binding
@@ -623,17 +633,21 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: latest
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v6
+        with:
+          version: latest
       - name: Setup wasm-pack
         run: |
           curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
           cargo binstall --no-confirm --disable-telemetry wasm-pack
       - name: Build wasm
         run: |
-          npm i
-          npm run build
+          pnpm i
+          pnpm run build
         working-directory: bindings/wasm
       - name: Test wasm
-        run: timeout 180 npm test
+        run: timeout 180 pnpm test
         working-directory: bindings/wasm
       - name: Upload artifact
         if: github.event_name != 'pull_request'
@@ -663,6 +677,10 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: latest
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v6
+        with:
+          version: latest
       - name: Setup Clang
         if: needs.setup.outputs.native_affected == 'true'
         run: |
@@ -692,8 +710,8 @@ jobs:
       - name: Update retain tests
         if: needs.setup.outputs.core_affected == 'true'
         run: node scripts/ci_retain_tests.mjs
-      - name: Prettier files
-        run: node scripts/pretty.mjs --clang-format=clang-format-18
+      - name: Format files
+        run: node scripts/pretty.mjs --clang-format=clang-format-23
         env:
           DECANCER_SETUP_OUTPUTS: ${{ toJSON(needs.setup.outputs) }}
       - name: Update README files for bindings
@@ -780,6 +798,10 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: latest
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v6
+        with:
+          version: latest
       - name: Setup Doxygen
         uses: ssciwr/doxygen-install@v2
       - name: Download wasm artifact
@@ -851,6 +873,11 @@ jobs:
         with:
           node-version: latest
           registry-url: https://registry.npmjs.org
+      - name: Setup PNPM
+        if: needs.setup.outputs.publish_node == 'true'
+        uses: pnpm/action-setup@v6
+        with:
+          version: latest
       - name: Download all artifacts
         uses: actions/download-artifact@v8
         with:
@@ -859,15 +886,15 @@ jobs:
         run: node scripts/ci_artifacts.mjs
       - name: Install node dependencies
         if: needs.setup.outputs.publish_node == 'true'
-        run: npm i
+        run: pnpm i
         working-directory: bindings/node
       - name: Move node artifacts
         if: needs.setup.outputs.publish_node == 'true'
-        run: npm run artifacts
+        run: pnpm run artifacts
         working-directory: bindings/node
       - name: Publish Node.js binding
         if: needs.setup.outputs.publish_node == 'true'
-        run: npm publish --access public
+        run: pnpm publish --access public
         working-directory: bindings/node
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

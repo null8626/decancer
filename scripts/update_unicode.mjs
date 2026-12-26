@@ -53,7 +53,7 @@ function validCodepoint(codepoint) {
 }
 
 function install(packageName) {
-  return execute(`npm i ${packageName}`, {
+  return execute(`pnpm i ${packageName}`, {
     stdio: 'inherit'
   })
 }

@@ -7,7 +7,7 @@
  * @brief A library that detects and filters common unicode confusables/homoglyphs.
  * @author null8626
  * @copyright Copyright (c) 2021-2027 null8626
- * @date 2026-12-25
+ * @date 2026-12-27
  * @version 4.1.0
  */
 

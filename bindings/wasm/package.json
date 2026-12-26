@@ -38,7 +38,7 @@
     "node": ">= 16.3"
   },
   "scripts": {
-    "build": "wasm-pack build --out-name decancer --no-typescript --no-pack --release -t bundler && npx vite build",
+    "build": "wasm-pack build --out-name decancer --no-typescript --no-pack --release -t bundler && pnpx vite build",
     "test": "node tests/index.mjs"
   },
   "funding": [
