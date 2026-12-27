@@ -18,6 +18,7 @@
 **/pnpm-workspace.yaml
 **/target/
 **/yarn.lock
+/*.zip
 /llvm.sh
 /package.json
 .vscode/
