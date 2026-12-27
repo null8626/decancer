@@ -380,7 +380,7 @@ jobs:
         with:
           tool: cargo-zigbuild
       - name: Make artifacts directory
-        if: ${{ !matrix.settings.build || needs.setup.outputs.create_release == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu' }}
+        if: needs.setup.outputs.create_release == 'true' || matrix.settings.target == 'x86_64-unknown-linux-gnu'
         run: mkdir artifacts
       - name: Build
         if: matrix.settings.build
