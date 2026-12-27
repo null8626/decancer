@@ -1,5 +1,7 @@
 **/*.node
 **/*.rs
+**/.pnpm-debug.log*
+**/.pnpm-store/
 .cargo
 Cargo.lock
 Cargo.toml
