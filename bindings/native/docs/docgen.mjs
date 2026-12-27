@@ -14,7 +14,7 @@ try {
   XMLParser = (await import('fast-xml-parser')).XMLParser
 } catch {
   try {
-    execSync('pnpm init -y && pnpm i fast-xml-parser --save')
+    execSync('pnpm init -y && pnpm i fast-xml-parser')
   } catch (err) {
     console.error(
       `error: Unable to install fast-xml-parser: ${err.stderr?.toString() ?? err.stack ?? err}`
