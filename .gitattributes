@@ -26,3 +26,5 @@ bindings/java/gradlew eol=lf
 **/*.rc linguist-vendored=true eol=lf
 **/*.ts linguist-vendored=true eol=lf
 bindings/native/docs/** linguist-vendored=true eol=lf
+bindings/wasm/bin/decancer.min.js linguist-vendored=true eol=lf
+bindings/wasm/vite.config.js linguist-vendored=true eol=lf
