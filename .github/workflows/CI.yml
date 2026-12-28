@@ -719,19 +719,19 @@ jobs:
       - name: Update README files for bindings
         run: node scripts/readme.mjs
       - name: Download wasm artifact
-        if: needs.setup.outputs.wasm_affected == 'true'
+        if: needs.setup.outputs.create_release == 'true' && needs.setup.outputs.wasm_affected == 'true'
         uses: actions/download-artifact@v8
         with:
           name: wasm
           path: bindings/wasm/bin
       - name: Download all java artifacts
-        if: needs.setup.outputs.java_affected == 'true'
+        if: needs.setup.outputs.create_release == 'true' && needs.setup.outputs.java_affected == 'true'
         uses: actions/download-artifact@v8
         with:
           pattern: java-*
           path: java-artifacts
       - name: Modify bindings.zip
-        if: needs.setup.outputs.java_affected == 'true'
+        if: needs.setup.outputs.create_release == 'true' && needs.setup.outputs.java_affected == 'true'
         run: |
           node scripts/ci_validate_java_artifacts.mjs
           mv ./java-artifacts/**/*.{dll,so,dylib} .
@@ -807,7 +807,7 @@ jobs:
       - name: Setup Doxygen
         uses: ssciwr/doxygen-install@v2
       - name: Download wasm artifact
-        if: needs.setup.outputs.wasm_affected == 'true'
+        if: needs.setup.outputs.create_release == 'true' && needs.setup.outputs.wasm_affected == 'true'
         uses: actions/download-artifact@v8
         with:
           name: wasm
